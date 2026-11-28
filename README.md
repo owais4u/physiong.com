@@ -46,6 +46,12 @@ docker compose up --build -d
 
 Open `http://localhost:3000`. Check startup with `docker compose ps` and follow logs with `docker compose logs -f web`. Stop the app with `docker compose down`. Set `PHYSIONG_PORT=3001` before starting if port 3000 is already in use. The image uses a production Next.js standalone build and runs as a non-root user. This MVP currently consists of the web app only; PostgreSQL, Redis, APIs, and workers are not implemented services yet.
 
+## Run the WordPress content CMS locally
+
+The editorial CMS is a separate Docker Compose stack and does not start with the web MVP. Run `pnpm cms:up` to generate a private `.env.cms`, build WordPress with the PhysioNG Content Studio plugin, and start WordPress plus MariaDB. Open `http://localhost:8080/wp-admin/install.php` to complete the one-time WordPress administrator setup. After setup, use `http://localhost:8080/wp-admin` for editorial work and `http://localhost:8080/wp-json/physiong/v1/health` for the CMS health endpoint.
+
+PhysioNG Content Studio adds Articles, Condition Guides, Exercise Guides, FAQs, Specialties, and Content Topics with public read-only WordPress REST endpoints. Use `pnpm cms:status`, `pnpm cms:logs`, `pnpm cms:backup`, and `pnpm cms:down` for operations. See the [WordPress CMS guide](cms/wordpress/README.md) for content workflows, backups, and production hosting notes. Keep patient records and private clinical information out of WordPress.
+
 See [production deployment guide](docs/operations/production-deployment.md) for environment settings, browser end-to-end tests, Vercel domain setup, and the Kubernetes alternative. `pnpm test:all` runs all local checks.
 
 See the [project plan](PROJECT_PLAN.md), [MVP scope](MVP_README.md), [repository structure](REPOSITORY_STRUCTURE.md), [asset library](assets/README.md), [implementation blueprint](docs/product/implementation-blueprint.md), [C4 architecture diagrams](docs/architecture/physiong-c4-architecture.drawio), [system design diagram](docs/architecture/physiong-system-design.drawio), [High-Level Design](docs/architecture/high-level-design.md), and [Low-Level Design](docs/architecture/low-level-design.md).

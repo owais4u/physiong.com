@@ -45,6 +45,10 @@ After the project is linked, verify which project currently owns `physiong.com` 
 
 The app's production deployment must pass CI. Do not connect a Vercel project to a production domain until account authorization, domain ownership, existing DNS records, and current domain assignment have been checked.
 
+## WordPress content CMS
+
+The optional WordPress service is a separate headless CMS, not part of the Next.js Vercel deployment. Run it on a container-capable host with HTTPS, managed application secrets, durable MariaDB and media storage, backups, and monitoring. The public WordPress REST API can serve published editorial content; keep credentials in server-side environment variables and never put Application Passwords in NEXT_PUBLIC_* variables. Use the repository's Compose setup for local development; it is not a production hosting configuration.
+
 ## Kubernetes production alternative
 
 The manifests are under `infrastructure/kubernetes/`. They expect an existing Kubernetes cluster with an NGINX Ingress controller, cert-manager `letsencrypt-prod` ClusterIssuer, metrics-server for autoscaling, and cluster DNS pointed to the ingress load balancer. These cluster components and DNS records are not created by this repository.

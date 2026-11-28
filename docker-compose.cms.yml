@@ -1,0 +1,81 @@
+services:
+  wordpress-db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${WORDPRESS_DB_NAME:?Run scripts/cms/setup.sh to create .env.cms}
+      MARIADB_USER: ${WORDPRESS_DB_USER:?Run scripts/cms/setup.sh to create .env.cms}
+      MARIADB_PASSWORD: ${WORDPRESS_DB_PASSWORD:?Run scripts/cms/setup.sh to create .env.cms}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Run scripts/cms/setup.sh to create .env.cms}
+    volumes:
+      - wordpress_database:/var/lib/mysql
+    networks:
+      - wordpress_private
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+
+  wordpress:
+    build:
+      context: ./cms/wordpress
+      dockerfile: Dockerfile
+    image: physiong-wordpress:local
+    restart: unless-stopped
+    depends_on:
+      wordpress-db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: wordpress-db:3306
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_TABLE_PREFIX: ${WORDPRESS_TABLE_PREFIX:-wp_}
+      WORDPRESS_SITE_URL: ${WORDPRESS_SITE_URL:-http://localhost:8080}
+      WORDPRESS_AUTH_KEY: ${WORDPRESS_AUTH_KEY:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_SECURE_AUTH_KEY: ${WORDPRESS_SECURE_AUTH_KEY:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_LOGGED_IN_KEY: ${WORDPRESS_LOGGED_IN_KEY:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_NONCE_KEY: ${WORDPRESS_NONCE_KEY:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_AUTH_SALT: ${WORDPRESS_AUTH_SALT:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_SECURE_AUTH_SALT: ${WORDPRESS_SECURE_AUTH_SALT:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_LOGGED_IN_SALT: ${WORDPRESS_LOGGED_IN_SALT:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_NONCE_SALT: ${WORDPRESS_NONCE_SALT:?Run scripts/cms/setup.sh to create .env.cms}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', getenv('WORDPRESS_SITE_URL') ?: 'http://localhost:8080');
+        define('WP_SITEURL', getenv('WORDPRESS_SITE_URL') ?: 'http://localhost:8080');
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        define('DISALLOW_FILE_EDIT', true);
+        define('DISALLOW_FILE_MODS', true);
+        define('WP_AUTO_UPDATE_CORE', false);
+    ports:
+      - "${PHYSIONG_CMS_BIND:-127.0.0.1}:${PHYSIONG_CMS_PORT:-8080}:80"
+    volumes:
+      - wordpress_uploads:/var/www/html/wp-content/uploads
+    networks:
+      - wordpress_private
+      - wordpress_egress
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - -r
+        - "$$context = stream_context_create(['http' => ['follow_location' => 0]]); $$headers = @get_headers('http://127.0.0.1/wp-login.php', false, $$context); $$status = isset($$headers[0]) ? (int) explode(' ', $$headers[0])[1] : 0; exit(in_array($$status, [200, 302], true) ? 0 : 1);"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  wordpress_database:
+  wordpress_uploads:
+
+networks:
+  wordpress_private:
+    internal: true
+  wordpress_egress:

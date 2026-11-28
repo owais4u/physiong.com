@@ -36,5 +36,9 @@ jobs:
         run: pnpm test:e2e
       - name: Build Docker image
         run: docker build --build-arg NEXT_PUBLIC_SITE_URL=https://physiong.com -t physiong-mvp:${GITHUB_SHA} .
+      - name: Validate and build WordPress CMS container
+        run: |
+          docker compose --env-file .env.cms.example -f docker-compose.yml -f docker-compose.cms.yml config --quiet
+          docker compose --env-file .env.cms.example -f docker-compose.yml -f docker-compose.cms.yml build wordpress
       - name: Validate Kubernetes production manifests
         run: kubectl kustomize infrastructure/kubernetes/overlays/production >/dev/null

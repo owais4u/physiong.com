@@ -13,6 +13,12 @@
     "container:build": "docker compose build",
     "container:up": "docker compose up --build -d",
     "container:down": "docker compose down",
-    "container:logs": "docker compose logs -f web"
+    "container:logs": "docker compose logs -f web",
+    "cms:up": "bash scripts/cms/setup.sh",
+    "cms:down": "bash scripts/cms/down.sh",
+    "cms:status": "bash scripts/cms/status.sh",
+    "cms:logs": "bash scripts/cms/logs.sh",
+    "cms:backup": "bash scripts/cms/backup.sh",
+    "cms:restore": "bash scripts/cms/restore.sh"
   }
 }

@@ -12,3 +12,6 @@ coverage/
 .env
 .env.*
 !.env.example
+!.env.cms.example
+.env.cms
+.local-backups/

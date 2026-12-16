@@ -1,0 +1,42 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    image: physiong-api:local
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      API_PORT: 4000
+      DATABASE_URL: ${DATABASE_URL:?Run pnpm data:up to configure .env.data}
+      PG_POOL_MAX: ${PG_POOL_MAX:-10}
+      REDIS_URL: redis://redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Run pnpm data:up to configure .env.data}
+      AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:?Run pnpm data:up to configure .env.data}
+      AUTH_JWT_ISSUER: ${AUTH_JWT_ISSUER:-physiong-api}
+      AUTH_JWT_AUDIENCE: ${AUTH_JWT_AUDIENCE:-physiong-api}
+      ALLOW_DEV_TOKENS: ${ALLOW_DEV_TOKENS:-false}
+      DEV_TENANT_ID: ${DEV_TENANT_ID:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+    ports:
+      - "127.0.0.1:${API_PORT:-4000}:4000"
+    networks:
+      - default
+      - physiong-data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+networks:
+  physiong-data:
+    external: true
+    name: physiong-data

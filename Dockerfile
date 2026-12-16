@@ -9,7 +9,8 @@ WORKDIR /app
 FROM base AS dependencies
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json ./apps/web/package.json
-RUN pnpm install --frozen-lockfile
+COPY services/api/package.json ./services/api/package.json
+RUN pnpm install --filter @physiong/web... --frozen-lockfile
 
 FROM base AS builder
 COPY --from=dependencies /app/ ./

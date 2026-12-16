@@ -4,6 +4,7 @@
 # Node.js and Next.js
 node_modules/
 .next/
+dist/
 out/
 coverage/
 *.tsbuildinfo
@@ -13,5 +14,7 @@ coverage/
 .env.*
 !.env.example
 !.env.cms.example
+!.env.data.example
 .env.cms
+.env.data
 .local-backups/

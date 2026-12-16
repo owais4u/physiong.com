@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: physiong
+resources:
+  - ../../base
+  - ingress.yaml
+images:
+  - name: ghcr.io/owais4u/physiong-api
+    newName: ghcr.io/owais4u/physiong-api
+    newTag: replace-with-git-sha

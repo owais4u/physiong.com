@@ -8,9 +8,9 @@ Requirements: Docker Engine with Compose v2, OpenSSL, and pnpm.
 
     pnpm cms:up
 
-The setup script generates a mode-restricted .env.cms containing random database credentials and WordPress authentication salts, builds the WordPress image, and starts WordPress and MariaDB. Complete the WordPress first-run wizard at http://localhost:8080/wp-admin/install.php. Choose a unique administrator username and a strong password; the CMS does not create a default admin user. After installation, open **Plugins → Installed Plugins** and activate **PhysioNG Content Studio**.
+The setup script generates a mode-restricted `.env.cms` containing random database credentials and WordPress authentication salts, builds the WordPress image, and starts WordPress and MariaDB. Open the `WORDPRESS_SITE_URL` value in `.env.cms` and append `/wp-admin/install.php` to complete the first-run wizard. Choose a unique administrator username and a strong password; the CMS does not create a default admin user. After installation, open **Plugins → Installed Plugins** and activate **PhysioNG Content Studio**.
 
-The CMS listens only on 127.0.0.1:8080 by default. The root docker compose up command does not start WordPress. Use these commands to operate it:
+The CMS listens only on 127.0.0.1 by default (port 8080 unless overridden in `.env.cms`). The standard web-only Docker command does not start WordPress. Use these commands to operate it:
 
     pnpm cms:status
     pnpm cms:logs

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: physiong-cms-config
+  namespace: physiong
+data:
+  WORDPRESS_SITE_URL: https://cms.physiong.com
+  WORDPRESS_CONFIG_EXTRA: |
+    if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { $_SERVER['HTTPS'] = 'on'; }
+    define('WP_HOME', getenv('WORDPRESS_SITE_URL'));
+    define('WP_SITEURL', getenv('WORDPRESS_SITE_URL'));
+    define('WP_ENVIRONMENT_TYPE', 'production');
+    define('DISALLOW_FILE_EDIT', true);
+    define('DISALLOW_FILE_MODS', true);
+    define('FORCE_SSL_ADMIN', true);
+    define('WP_AUTO_UPDATE_CORE', false);

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: physiong-api-config
+  namespace: physiong
+data:
+  NODE_ENV: production
+  API_PORT: "4000"
+  AUTH_JWT_ISSUER: physiong-api
+  AUTH_JWT_AUDIENCE: physiong-api
+  ALLOW_DEV_TOKENS: "false"
+  CORS_ORIGIN: https://physiong.com
+  REDIS_URL: redis://redis.physiong.svc.cluster.local:6379
+  PG_POOL_MAX: "10"

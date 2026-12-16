@@ -3,13 +3,13 @@
 ```text
 physiong.com/
 ├── apps/
-│   ├── web/                    # Initial Next.js app with role-based layouts
+│   ├── web/                    # Next.js public site and portal previews
 │   ├── clinic-portal/          # Future extraction boundary
 │   ├── hospital-portal/        # Future extraction boundary
 │   ├── patient-portal/         # Future extraction boundary/PWA
 │   └── admin-portal/           # Future extraction boundary
 ├── services/
-│   ├── api/                    # NestJS modular monolith
+│   ├── api/                    # NestJS API foundation; clinic routes are limited MVP scope
 │   │   └── src/
 │   │       ├── modules/        # Business domains (patients, scheduling, billing...)
 │   │       ├── common/
@@ -32,13 +32,13 @@ physiong.com/
 │   ├── banners/                 # Marketing and in-app banners
 │   └── icons/                   # Custom icons and small graphics
 ├── database/
-│   ├── migrations/
-│   ├── seeds/
+│   ├── migrations/             # PostgreSQL schema and tenant RLS
+│   ├── seeds/                  # Local-only clinic seed
 │   ├── schemas/
 │   └── policies/                # PostgreSQL RLS policies
 ├── infrastructure/
 │   ├── docker/
-│   ├── kubernetes/
+│   ├── kubernetes/             # Web, API, data, and CMS manifests
 │   ├── terraform/
 │   ├── monitoring/
 │   └── environments/
@@ -56,6 +56,11 @@ physiong.com/
 │   ├── performance/
 │   └── security/
 ├── scripts/
+│   ├── api/                    # API local development
+│   ├── data/                   # PostgreSQL/Redis setup, backups, K8s setup
+│   ├── saas/                   # Combined local stack lifecycle
+│   ├── deploy/                 # Local and K8s release helpers
+│   └── test/                   # Unit/config/live-stack gates
 ├── .github/workflows/
 ├── docker-compose.yml
 ├── pnpm-workspace.yaml
@@ -70,7 +75,7 @@ physiong.com/
 └── REPOSITORY_STRUCTURE.md
 ```
 
-The current checkout tracks the planned directories with `.gitkeep` files. Runtime configs and applications will be added as their implementation lands. The first release should use `apps/web` with role-based experiences and `services/api` as a modular monolith; the other portal folders are future extraction boundaries.
+The repository mixes running MVP services with roadmap placeholders. The public web and portal UIs are demo-only; the API implements a limited clinic workflow and the portal is not yet integrated with it. See the [module catalog](docs/engineering/module-catalog.md), [local development guide](docs/operations/local-development.md), and [production readiness checklist](docs/operations/production-readiness.md) for exact status and release constraints.
 
 See [assets/README.md](assets/README.md) for asset naming, format, and provenance guidance.
 

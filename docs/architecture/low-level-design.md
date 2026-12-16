@@ -1,5 +1,7 @@
 # PhysioNG Low-Level Design (LLD)
 
+> **Status:** This document defines intended architecture and future modules. Current implemented routes and release limits are listed in the [API README](../../services/api/README.md). The current API verifies signed JWTs and applies tenant RLS, but does not implement user login, membership provisioning, complete resource authorization, or audit history.
+
 **Version:** 1.0  
 **Status:** Initial MVP implementation proposal  
 **Audience:** Application, database, and quality engineering

@@ -17,52 +17,47 @@ These are product modules, not a requirement to launch separate apps. Start with
 ## Technology direction
 
 - Next.js, React, and TypeScript for the responsive web/PWA experience.
-- NestJS for the domain-oriented core API; Python/FastAPI for intelligence services.
+- NestJS for the domain-oriented core API; Python/FastAPI and Celery workers remain roadmap services.
 - Celery and Redis for background jobs; PostgreSQL as the source of truth.
 - WordPress for content and SEO; S3-compatible object storage for files.
 - OpenTelemetry for logs, metrics, and traces.
 - Modular monolith first; extract independently deployable services when justified.
 
-## Run the MVP demo
+## Local stack
 
-Requirements: Node.js 20.9+ and pnpm.
-
-```bash
-pnpm install
-pnpm dev
-```
-
-Open `http://localhost:3000`. The public PhysioNG page, clinic workspace (`/clinic`), demo booking (`/book`), and patient portal (`/patient`) are included. Demo records are stored in the current browser only. Do not enter real patient details; authentication, server persistence, database RLS, and production security are not connected yet.
-
-Hospital operations (`/hospital`) and platform administration (`/admin`) previews are also included. They use illustrative sample values and are not connected to hospital or SaaS administration systems.
-
-## Run the containerized MVP locally
-
-Requirements: Docker Desktop (or Docker Engine) with Docker Compose.
+Requirements: Node.js 22, pnpm 11, Docker Compose, and OpenSSL.
 
 ```bash
-docker compose up --build -d
+pnpm install --frozen-lockfile
+pnpm saas:up
+pnpm saas:status
 ```
 
-Open `http://localhost:3000`. Check startup with `docker compose ps` and follow logs with `docker compose logs -f web`. Stop the app with `docker compose down`. Set `PHYSIONG_PORT=3001` before starting if port 3000 is already in use. The image uses a production Next.js standalone build and runs as a non-root user. This MVP currently consists of the web app only; PostgreSQL, Redis, APIs, and workers are not implemented services yet.
+The setup starts the Next.js portals, NestJS API, PostgreSQL, Redis, and WordPress/MariaDB CMS. Open the web portals at `http://localhost:3000` (`/clinic`, `/hospital`, `/patient`, `/admin`, and `/book`), API health at `http://localhost:4000/api/v1/health`, and use `.env.cms` for the CMS URL. The clinic demo API token is available only on the local loopback API at `/api/v1/dev/token`.
 
-## Run the WordPress content CMS locally
+Stop services with `pnpm saas:down`; named data volumes are preserved. More commands and details are in the [local development guide](docs/operations/local-development.md).
 
-The editorial CMS is a separate Docker Compose stack and does not start with the web MVP. Run `pnpm cms:up` to generate a private `.env.cms`, build WordPress with the PhysioNG Content Studio plugin, and start WordPress plus MariaDB. Open `http://localhost:8080/wp-admin/install.php` to complete the one-time WordPress administrator setup. After setup, use `http://localhost:8080/wp-admin` for editorial work and `http://localhost:8080/wp-json/physiong/v1/health` for the CMS health endpoint.
+## Current product boundary
 
-PhysioNG Content Studio adds Articles, Condition Guides, Exercise Guides, FAQs, Specialties, and Content Topics with public read-only WordPress REST endpoints. Use `pnpm cms:status`, `pnpm cms:logs`, `pnpm cms:backup`, and `pnpm cms:down` for operations. See the [WordPress CMS guide](cms/wordpress/README.md) for content workflows, backups, and production hosting notes. Keep patient records and private clinical information out of WordPress.
+The Next.js portals are still demo previews and their forms still use browser localStorage. The API currently implements tenant-scoped organization/practitioner reads and patient, appointment, and encounter create/list routes. It is not yet connected to the portal UI. Local seed data identifies PhysioNG at CRIBS Hospital and Dr. Khushnoor Alam PT; it contains no real patient data. WordPress serves public editorial content and must never store patient records.
 
-See [production deployment guide](docs/operations/production-deployment.md) for environment settings, browser end-to-end tests, Vercel domain setup, and the Kubernetes alternative. `pnpm test:all` runs all local checks.
+Production identity/login, tenant provisioning, portal-to-API integration, audit history, full clinical workflows, subscriptions, billing, hospital IPD, and several other domains remain to be completed. Review the [module catalog](docs/engineering/module-catalog.md) and [production readiness checklist](docs/operations/production-readiness.md) before using real records.
+
+## CMS, database, and infrastructure
+
+WordPress has its own MariaDB service and deployment configuration. PostgreSQL is the transactional application database; Redis is used for a short-lived cache and is ready for future jobs. Use `pnpm cms:backup`, `pnpm data:backup`, `pnpm data:k8s`, `pnpm deploy:k8s`, and `pnpm deploy:k8s:cms` for operations. See the [CMS guide](cms/wordpress/README.md) and [PostgreSQL/Redis guide](docs/operations/data-services.md).
+
+Run `pnpm test:all` for code and configuration checks, or `pnpm deploy:local` to test and start the complete stack, then run live health and route checks. Production Vercel and Kubernetes release steps are in the [deployment guide](docs/operations/production-deployment.md). The [documentation index](docs/README.md) links architecture and operations material.
 
 See the [project plan](PROJECT_PLAN.md), [MVP scope](MVP_README.md), [repository structure](REPOSITORY_STRUCTURE.md), [asset library](assets/README.md), [implementation blueprint](docs/product/implementation-blueprint.md), [C4 architecture diagrams](docs/architecture/physiong-c4-architecture.drawio), [system design diagram](docs/architecture/physiong-system-design.drawio), [High-Level Design](docs/architecture/high-level-design.md), and [Low-Level Design](docs/architecture/low-level-design.md).
 
 ## Delivery sequence
 
-1. Foundation: monorepo, Docker, CI, PostgreSQL, Redis, NestJS, Next.js, and environment configuration.
-2. SaaS core: tenant isolation, identity, roles and permissions, organizations, subscriptions, and branches.
-3. Clinic management: patients, practitioners, appointments, and scheduling.
-4. Clinical management: records, assessments, SOAP notes, treatment plans, and exercise prescriptions.
-5. Commercial operations: billing, payments, notifications, and reports.
+1. Foundation: monorepo, Docker, CI, PostgreSQL, Redis, NestJS, Next.js, CMS, and environment configuration.
+2. SaaS core: production identity, tenant provisioning, membership, role administration, and subscriptions.
+3. Clinic management: connect portal screens to patient, practitioner, appointment, and scheduling APIs.
+4. Clinical management: assessments, diagnoses, signed notes, treatment plans, and exercise prescriptions.
+5. Commercial and hospital operations: billing, payments, notifications, reporting, and IPD.
 
 Build tenant isolation, identity, patient management, and the physiotherapy workflow before prioritizing AI features or complex hospital IPD functionality.
 

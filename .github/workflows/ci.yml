@@ -30,15 +30,27 @@ jobs:
         run: pnpm lint && pnpm typecheck
       - name: Unit tests
         run: pnpm test
+      - name: Build and test NestJS API
+        run: pnpm --filter @physiong/api build && pnpm --filter @physiong/api test
+      - name: Verify local Markdown links
+        run: node scripts/test/check-links.mjs
       - name: Install Playwright Chromium
         run: pnpm --filter @physiong/web exec playwright install --with-deps chromium
       - name: End-to-end tests
         run: pnpm test:e2e
       - name: Build Docker image
         run: docker build --build-arg NEXT_PUBLIC_SITE_URL=https://physiong.com -t physiong-mvp:${GITHUB_SHA} .
+      - name: Build API Docker image
+        run: docker build -f services/api/Dockerfile -t physiong-api:${GITHUB_SHA} .
       - name: Validate and build WordPress CMS container
         run: |
           docker compose --env-file .env.cms.example -f docker-compose.yml -f docker-compose.cms.yml config --quiet
           docker compose --env-file .env.cms.example -f docker-compose.yml -f docker-compose.cms.yml build wordpress
+          docker compose --env-file .env.data.example -f docker-compose.data.yml config --quiet
+          docker compose --env-file .env.data.example -f docker-compose.yml -f docker-compose.api.yml config --quiet
       - name: Validate Kubernetes production manifests
-        run: kubectl kustomize infrastructure/kubernetes/overlays/production >/dev/null
+        run: |
+          kubectl kustomize infrastructure/kubernetes/overlays/production >/dev/null
+          kubectl kustomize infrastructure/kubernetes/data/overlays/production >/dev/null
+          kubectl kustomize infrastructure/kubernetes/api/overlays/production >/dev/null
+          kubectl kustomize infrastructure/kubernetes/cms/overlays/production >/dev/null

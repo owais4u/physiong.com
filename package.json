@@ -4,12 +4,13 @@
   "packageManager": "pnpm@11.22.0",
   "scripts": {
     "dev": "pnpm --filter @physiong/web dev",
+    "api:dev": "bash scripts/api/dev.sh",
     "build": "pnpm --filter @physiong/web build",
     "lint": "pnpm --filter @physiong/web lint",
     "typecheck": "pnpm --filter @physiong/web typecheck",
     "test": "pnpm --filter @physiong/web test",
     "test:e2e": "pnpm --filter @physiong/web test:e2e",
-    "test:all": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e",
+    "test:all": "bash scripts/test/all.sh",
     "container:build": "docker compose build",
     "container:up": "docker compose up --build -d",
     "container:down": "docker compose down",
@@ -19,6 +20,20 @@
     "cms:status": "bash scripts/cms/status.sh",
     "cms:logs": "bash scripts/cms/logs.sh",
     "cms:backup": "bash scripts/cms/backup.sh",
-    "cms:restore": "bash scripts/cms/restore.sh"
+    "cms:restore": "bash scripts/cms/restore.sh",
+    "data:up": "bash scripts/data/setup.sh",
+    "data:down": "bash scripts/data/down.sh",
+    "data:status": "bash scripts/data/status.sh",
+    "data:logs": "bash scripts/data/logs.sh",
+    "data:backup": "bash scripts/data/backup.sh",
+    "data:restore": "bash scripts/data/restore.sh",
+    "db:migrate": "bash scripts/data/migrate.sh",
+    "data:k8s": "bash scripts/data/k8s-apply.sh",
+    "saas:up": "bash scripts/saas/up.sh",
+    "saas:down": "bash scripts/saas/down.sh",
+    "saas:status": "bash scripts/saas/status.sh",
+    "deploy:local": "bash scripts/deploy/local.sh",
+    "deploy:k8s": "bash scripts/deploy/k8s.sh",
+    "deploy:k8s:cms": "bash scripts/deploy/k8s-cms.sh"
   }
 }

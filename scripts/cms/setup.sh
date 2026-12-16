@@ -40,6 +40,10 @@ fi
 
 cd "$ROOT_DIR"
 docker compose --env-file "$ENV_FILE" -f "$ROOT_DIR/docker-compose.yml" -f "$ROOT_DIR/docker-compose.cms.yml" up -d --build wordpress-db wordpress
+site_url="$(sed -n 's/^WORDPRESS_SITE_URL=//p' "$ENV_FILE" | tail -n 1)"
+if [[ -z "$site_url" ]]; then
+  site_url="http://localhost:8080"
+fi
 
 printf 'Waiting for the WordPress container to become healthy'
 for attempt in $(seq 1 60); do
@@ -48,10 +52,10 @@ for attempt in $(seq 1 60); do
     state="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$container_id" 2>/dev/null || true)"
     if [[ "$state" == healthy ]]; then
       printf '\nCMS is ready.\n'
-      printf 'Complete first-run setup: http://localhost:8080/wp-admin/install.php\n'
-      printf 'WordPress admin: http://localhost:8080/wp-admin\n'
-      printf 'Public content API: http://localhost:8080/wp-json/wp/v2/articles\n'
-      printf 'Health endpoint: http://localhost:8080/wp-json/physiong/v1/health\n'
+      printf 'Complete first-run setup: %s/wp-admin/install.php\n' "$site_url"
+      printf 'WordPress admin: %s/wp-admin\n' "$site_url"
+      printf 'Public content API: %s/wp-json/wp/v2/articles\n' "$site_url"
+      printf 'Health endpoint: %s/wp-json/physiong/v1/health\n' "$site_url"
       exit 0
     fi
   fi

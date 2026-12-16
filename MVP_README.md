@@ -2,9 +2,11 @@
 
 **Purpose:** Define the smallest useful, secure release of PhysioNG for a physiotherapy clinic.  
 **Product direction:** India and global markets; clinic-first, responsive PWA; multi-tenant SaaS.  
-**Status:** MVP scope proposal based on [the project plan](PROJECT_PLAN.md) and [product blueprint](docs/product/implementation-blueprint.md).
+**Status:** Product scope proposal; implementation status is tracked in the [module catalog](docs/engineering/module-catalog.md) and [production readiness checklist](docs/operations/production-readiness.md).
 
 **Working demo:** The first Next.js interface is in [apps/web](apps/web/README.md). It demonstrates the clinic and patient journeys with browser-local sample data; it is not ready for live patient records or production clinical operations.
+
+**Current implementation:** a separate NestJS API foundation now provides tenant-token protected organizations/practitioner reads and patient, appointment, and encounter create/list routes. PostgreSQL RLS, Redis directory caching, local Docker Compose, and Kubernetes foundations are included. The portal still uses browser-only demo data and does not call this API; production identity, membership administration, and full clinic workflow remain incomplete.
 
 ## MVP outcome
 

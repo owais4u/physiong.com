@@ -28,22 +28,23 @@ Within the Kubernetes namespace, use `postgres.physiong.svc.cluster.local:5432` 
 
 ## Database foundation
 
-`database/migrations/0001_tenant_foundation.sql` creates `app.tenants` and `app.organizations`; `0002_clinic_core.sql` creates practitioner, patient, appointment, and encounter tables with tenant-aware foreign keys and row-level security. The local-only seed for PhysioNG at CRIBS Hospital and Dr. Khushnoor Alam PT is `database/seeds/local-demo.sql`. The application role is not a table owner or superuser. Tenant-scoped API queries run inside a database transaction and establish authenticated tenant context before queries, for example:
+The numbered migrations establish tenant and organization tables (`0001`), core clinic records (`0002`), then memberships, branches, practitioner availability, consent, medical history, diagnoses, treatment plans, exercise prescriptions, outcome measurements, invoices/payments, and clinical audit metadata (`0003`). Tenant-owned records use tenant-aware foreign keys and row-level security. The local-only seed includes three conspicuously synthetic demo patients and end-to-end sample records for PhysioNG at CRIBS Hospital and Dr. Khushnoor Alam PT. Emails use the reserved `.test` domain; history, encounters, exercise data, and amounts are test fixtures, not clinical guidance or real patient information. Never load this seed in production. The application role is not a table owner or superuser. Tenant-scoped API queries run inside a database transaction and establish authenticated tenant context before queries, for example:
 
 ```sql
 BEGIN;
 SELECT set_config('app.tenant_id', $1, true);
+SELECT set_config('app.user_id', $2, true);
 SELECT id, name FROM app.organizations;
 COMMIT;
 ```
 
-The final `true` makes the setting transaction-local. The API takes the tenant claim from a signed JWT and not from the browser request body. A trusted identity provider must issue the tenant and role claims only after validating active membership. Missing tenant context returns no tenant rows. This is not a complete clinical schema; see the [API module guide](../../services/api/README.md).
+The final `true` makes each setting transaction-local. The API takes tenant and user claims from a signed JWT and not from the browser request body. A trusted identity provider must issue those claims only after validating active membership. Missing tenant context returns no tenant rows. The audit trigger records metadata (actor, action, table, record ID, time, and optional request ID) without copying clinical note contents. Production identity provisioning, role assignment governance, clinical workflow validation, and access-history UX still require implementation; see the [API module guide](../../services/api/README.md).
 
-The official PostgreSQL image runs files in `/docker-entrypoint-initdb.d` only for a newly initialized volume. Local Compose also loads `database/seeds/local-demo.sql`; Kubernetes does not. If the schema changes after a volume exists, apply versioned migrations through a reviewed migration job; do not delete a production volume to rerun initialization.
+The official PostgreSQL image runs files in `/docker-entrypoint-initdb.d` only for a newly initialized volume. Local Compose loads the local demo seed; Kubernetes loads schema only. If the schema changes after a volume exists, run the versioned local migration helper or a reviewed production migration job; do not delete a production volume to rerun initialization.
 
 The API only caches tenant-scoped organization and practitioner directory reads in Redis for 60 seconds. Patient and encounter payloads are not cached. Redis is not the source of truth.
 
-For an existing local volume, `pnpm db:migrate` applies numbered migrations and records them in `public.physiong_schema_migrations`. Compose first-boot initialization remains for fresh volumes. Review migration SQL before running it against any non-local database; this helper targets the local Docker Postgres container only.
+For an existing local volume, `pnpm db:migrate` applies numbered migrations, refreshes the idempotent local demo seed, and records migrations in `public.physiong_schema_migrations`. Compose first-boot initialization remains for fresh volumes. Review migration SQL before running it against any non-local database; this helper targets the local Docker Postgres container only.
 
 ## Kubernetes
 

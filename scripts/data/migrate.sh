@@ -18,3 +18,7 @@ for migration in database/migrations/[0-9]*.sql; do
   "${compose[@]}" exec -T postgres sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" --set=ON_ERROR_STOP=1 -c "INSERT INTO public.physiong_schema_migrations (version) VALUES ('\''$1'\'') ON CONFLICT (version) DO NOTHING"' -- "$version" >/dev/null
   printf 'Applied: %s\n' "$version"
 done
+
+# This command targets the local development database; keep its demo tenant current.
+"${compose[@]}" exec -T postgres sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" exec psql -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" --set=ON_ERROR_STOP=1 -f /dev/stdin' < database/seeds/local-demo.sql
+printf 'Applied local demo seed: database/seeds/local-demo.sql\n'

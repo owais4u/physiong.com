@@ -16,7 +16,8 @@ services:
       - ./database/init/00-create-app-role.sh:/docker-entrypoint-initdb.d/00-create-app-role.sh:ro
       - ./database/migrations/0001_tenant_foundation.sql:/docker-entrypoint-initdb.d/10-tenant-foundation.sql:ro
       - ./database/migrations/0002_clinic_core.sql:/docker-entrypoint-initdb.d/20-clinic-core.sql:ro
-      - ./database/seeds/local-demo.sql:/docker-entrypoint-initdb.d/30-local-demo.sql:ro
+      - ./database/migrations/0003_saas_clinical_operations.sql:/docker-entrypoint-initdb.d/30-saas-clinical-operations.sql:ro
+      - ./database/seeds/local-demo.sql:/docker-entrypoint-initdb.d/40-local-demo.sql:ro
     networks: [data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]

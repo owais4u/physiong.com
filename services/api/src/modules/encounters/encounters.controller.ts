@@ -29,6 +29,7 @@ export class EncountersController {
   async list(@CurrentPrincipal() principal: TenantPrincipal) {
     const result = await withTenant<EncounterRow>(this.pool, principal.tenantId, (client) =>
       client.query<EncounterRow>('SELECT id, patient_id, appointment_id, presenting_concern, assessment, treatment, plan, created_by, created_at FROM app.encounters ORDER BY created_at DESC LIMIT 200'),
+      principal.sub,
     );
     return { data: result.rows };
   }
@@ -40,6 +41,7 @@ export class EncountersController {
         'INSERT INTO app.encounters (id, tenant_id, patient_id, appointment_id, presenting_concern, assessment, treatment, plan, created_by) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id, patient_id, appointment_id, presenting_concern, assessment, treatment, plan, created_by, created_at',
         [randomUUID(), principal.tenantId, body.patientId, body.appointmentId ?? null, body.presentingConcern.trim(), body.assessment?.trim() ?? '', body.treatment?.trim() ?? '', body.plan?.trim() ?? '', principal.sub],
       ),
+      principal.sub,
     );
     return { data: result.rows[0] };
   }

@@ -91,6 +91,14 @@ spec:
               mountPath: /docker-entrypoint-initdb.d/10-tenant-foundation.sql
               subPath: 10-tenant-foundation.sql
               readOnly: true
+            - name: bootstrap
+              mountPath: /docker-entrypoint-initdb.d/20-clinic-core.sql
+              subPath: 20-clinic-core.sql
+              readOnly: true
+            - name: bootstrap
+              mountPath: /docker-entrypoint-initdb.d/30-saas-clinical-operations.sql
+              subPath: 30-saas-clinical-operations.sql
+              readOnly: true
       volumes:
         - name: bootstrap
           configMap:

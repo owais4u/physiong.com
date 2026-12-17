@@ -32,10 +32,11 @@ physiong.com/
 │   ├── banners/                 # Marketing and in-app banners
 │   └── icons/                   # Custom icons and small graphics
 ├── database/
-│   ├── migrations/             # PostgreSQL schema and tenant RLS
-│   ├── seeds/                  # Local-only clinic seed
-│   ├── schemas/
-│   └── policies/                # PostgreSQL RLS policies
+│   ├── migrations/             # Ordered PostgreSQL schema and tenant RLS
+│   ├── seeds/                  # Local-only clinic, branch, and admin seed
+│   ├── schemas/                # Data model map and table domains
+│   ├── policies/               # PostgreSQL RLS and audit rules
+│   └── README.md               # Migration, security, and data guidance
 ├── infrastructure/
 │   ├── docker/
 │   ├── kubernetes/             # Web, API, data, and CMS manifests

@@ -11,7 +11,7 @@ The first runnable release should use `apps/web` for public pages and role-based
 - `cms/` — WordPress configuration and extensions.
 - `packages/` — shared UI, contracts, auth, configuration, and translations.
 - `assets/` — shared product logos, images, banners, and icons; see [asset guidance](../../assets/README.md).
-- `database/` — migrations, seeds, schemas, and PostgreSQL policies.
+- `database/` — PostgreSQL migrations, local seed, schema map, tenant RLS, and audit rules. Start at [`database/README.md`](../../database/README.md).
 - `infrastructure/` — local containers, deployment, monitoring, and environments.
 - `docs/` — product, architecture, engineering, API, data, security, and operations.
 - `tests/` — integration, end-to-end, performance, and security checks.

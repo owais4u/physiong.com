@@ -26,6 +26,7 @@ export class PatientsController {
   async list(@CurrentPrincipal() principal: TenantPrincipal) {
     const result = await withTenant<PatientRow>(this.pool, principal.tenantId, (client) =>
       client.query<PatientRow>('SELECT id, display_name, phone, email, status, created_at FROM app.patients ORDER BY created_at DESC LIMIT 200'),
+      principal.sub,
     );
     return { data: result.rows };
   }
@@ -38,6 +39,7 @@ export class PatientsController {
         'INSERT INTO app.patients (id, tenant_id, display_name, phone, email) VALUES ($1, $2, $3, $4, $5) RETURNING id, display_name, phone, email, status, created_at',
         [id, principal.tenantId, body.displayName.trim(), body.phone.trim(), body.email?.trim() || null],
       ),
+      principal.sub,
     );
     return { data: result.rows[0] };
   }

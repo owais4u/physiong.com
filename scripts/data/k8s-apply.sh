@@ -22,6 +22,7 @@ kubectl -n physiong create configmap physiong-db-init \
   --from-file=00-create-app-role.sh=database/init/00-create-app-role.sh \
   --from-file=10-tenant-foundation.sql=database/migrations/0001_tenant_foundation.sql \
   --from-file=20-clinic-core.sql=database/migrations/0002_clinic_core.sql \
+  --from-file=30-saas-clinical-operations.sql=database/migrations/0003_saas_clinical_operations.sql \
   --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -k infrastructure/kubernetes/data/overlays/production
 echo "Data services applied to namespace physiong. Monitor with: kubectl -n physiong get pods,pvc"

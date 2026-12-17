@@ -37,11 +37,6 @@ spec:
                 secretKeyRef:
                   name: physiong-api
                   key: DATABASE_URL
-            - name: AUTH_JWT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: physiong-api
-                  key: AUTH_JWT_SECRET
             - name: REDIS_PASSWORD
               valueFrom:
                 secretKeyRef:

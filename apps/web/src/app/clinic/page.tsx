@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useDemoData } from "@/components/demo-data-provider";
 import { Icon } from "@/components/icon";
 import { dateKey } from "@/components/demo-data-provider";
+import { isLocalDemoMode } from "@/lib/portal-mode";
 
 function formatToday() {
   return new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
@@ -19,19 +20,19 @@ export default function ClinicDashboard() {
   const { ready, patients, appointments, encounters } = useDemoData();
   const todayAppointments = appointments.filter((item) => item.date === dateKey() && item.status !== "Cancelled").sort((a,b) => a.time.localeCompare(b.time));
 
-  if (!ready) return <div className="loading-card">Opening the demo workspace…</div>;
+  if (!ready) return <div className="loading-card">Opening the clinic workspace…</div>;
 
   return (
     <>
       <div className="page-heading">
-        <div><span className="eyebrow">{formatToday()}</span><h1>Good morning, Dr. Khushnoor</h1><p>Here’s what’s happening at PhysioNG today.</p></div>
+        <div><span className="eyebrow">{formatToday()}</span><h1>{isLocalDemoMode ? "Good morning, Dr. Khushnoor" : "Clinic overview"}</h1><p>Here’s what’s happening at PhysioNG today.</p></div>
         <div className="heading-actions"><Link className="button secondary" href="/clinic/patients/new"><Icon name="plus" size={16} />Add patient</Link><Link className="button" href="/clinic/appointments/new"><Icon name="calendar" size={15} />Book appointment</Link></div>
       </div>
-      <div className="notice-banner"><Icon name="shield" size={16} /><span><strong>Prototype demo data.</strong> Records are stored only in this browser. Do not enter real patient information; authentication and secure server storage are not yet connected.</span></div>
+      {isLocalDemoMode && <div className="notice-banner"><Icon name="shield" size={16} /><span><strong>Prototype demo data.</strong> Records are stored only in this browser. Do not enter real patient information; authentication and secure server storage are not yet connected.</span></div>}
       <div className="stats-grid">
         <StatCard label="Appointments today" value={String(todayAppointments.length)} foot="Across today's schedule" icon="calendar" />
-        <StatCard label="Active patients" value={String(patients.length)} foot="Demo workspace records" icon="users" />
-        <StatCard label="Clinical notes" value={String(encounters.length)} foot="Saved in this browser" icon="clipboard" />
+        <StatCard label="Active patients" value={String(patients.length)} foot={isLocalDemoMode ? "Demo workspace records" : "Clinic records"} icon="users" />
+        <StatCard label="Clinical notes" value={String(encounters.length)} foot={isLocalDemoMode ? "Saved in this browser" : "Clinic records"} icon="clipboard" />
         <StatCard label="New bookings" value={String(appointments.filter((item) => item.createdAt.slice(0,10) === dateKey()).length)} foot="Today" icon="activity" />
       </div>
       <div className="dashboard-grid">
@@ -56,7 +57,7 @@ export default function ClinicDashboard() {
       <div className="quick-actions">
         <QuickAction href="/clinic/patients/new" icon="users" title="Register a patient" detail="Add a patient to your clinic" />
         <QuickAction href="/clinic/appointments/new" icon="calendar" title="Book a visit" detail="Select a service and time" />
-        <QuickAction href="/clinic/encounters/new" icon="clipboard" title="Write clinical note" detail="Document a demo encounter" />
+        <QuickAction href="/clinic/encounters/new" icon="clipboard" title="Write clinical note" detail={isLocalDemoMode ? "Document a demo encounter" : "Document a patient encounter"} />
       </div>
     </>
   );

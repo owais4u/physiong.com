@@ -11,9 +11,11 @@ services:
       PG_POOL_MAX: ${PG_POOL_MAX:-10}
       REDIS_URL: redis://redis:6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Run pnpm data:up to configure .env.data}
-      AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:?Run pnpm data:up to configure .env.data}
+      AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:-}
       AUTH_JWT_ISSUER: ${AUTH_JWT_ISSUER:-physiong-api}
       AUTH_JWT_AUDIENCE: ${AUTH_JWT_AUDIENCE:-physiong-api}
+      AUTH0_ISSUER_BASE_URL: ${AUTH0_ISSUER_BASE_URL:-}
+      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-}
       ALLOW_DEV_TOKENS: ${ALLOW_DEV_TOKENS:-false}
       DEV_TENANT_ID: ${DEV_TENANT_ID:-}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}

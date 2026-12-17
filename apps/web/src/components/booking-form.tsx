@@ -6,6 +6,7 @@ import type { FormEvent } from "react";
 import { useDemoData, dateKey } from "@/components/demo-data-provider";
 import { Icon } from "@/components/icon";
 import { availableAppointmentSlots } from "@/lib/scheduling.mjs";
+import { isLocalDemoMode } from "@/lib/portal-mode";
 
 const slots = ["09:00", "10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00"];
 const services = ["Initial assessment", "Manual therapy", "Spine & joint care", "Sports injury rehabilitation", "Post-operative rehabilitation", "Neurological rehabilitation", "Follow-up session"];
@@ -17,20 +18,23 @@ function todayLabel(date: string) {
 
 export function BookingForm({ publicMode = false }: { publicMode?: boolean }) {
   const { appointments, bookAppointment } = useDemoData();
+  const [submitting, setSubmitting] = useState(false);
   const [date, setDate] = useState(dateKey());
   const [time, setTime] = useState("");
   const [error, setError] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const availableSlots = useMemo(() => availableAppointmentSlots(appointments, date, slots), [appointments, date]);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const patientName = String(form.get("name") ?? "").trim();
     const phone = String(form.get("phone") ?? "").trim();
     const service = String(form.get("service") ?? "");
     if (!patientName || !phone || !service || !date || !time) { setError("Please complete the required fields and choose an available time."); return; }
-    const result = bookAppointment({ patientName, phone, service, date, time });
+    setSubmitting(true);
+    const result = await bookAppointment({ patientName, phone, service, date, time });
+    setSubmitting(false);
     if (!result.ok) { setError(result.message ?? "That time is no longer available."); return; }
     setError(""); setConfirmation(result.appointment?.id.slice(0, 8).toUpperCase() ?? "PN-VISIT");
     event.currentTarget.reset();
@@ -47,9 +51,9 @@ export function BookingForm({ publicMode = false }: { publicMode?: boolean }) {
       <div className="field full"><label htmlFor="booking-date">Preferred date <span>*</span></label><input id="booking-date" type="date" value={date} min={dateKey()} onChange={(event) => { setDate(event.target.value); setTime(""); }} required /><span className="field-help">Times are shown in the clinic’s local timezone (Asia/Kolkata).</span></div>
       <div className="field full"><label>Available time · {date ? todayLabel(date) : "choose a date"} <span>*</span></label><div className="slot-grid">{slots.map((slot) => { const free = availableSlots.includes(slot); const label = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit" }).format(new Date(2000,0,1,...slot.split(":").map(Number))); return <button className={`slot-button ${time === slot ? "selected" : ""}`} type="button" key={slot} disabled={!free} aria-pressed={time === slot} onClick={() => setTime(slot)}>{label}</button>; })}</div><span className="field-help">45-minute sessions. Times already booked are unavailable in this demo.</span></div>
       <div className="field full"><label htmlFor="booking-note">Note for the clinic (optional)</label><textarea id="booking-note" placeholder="Please avoid adding medical or sensitive details in this demo." disabled /><span className="field-help">Notes are disabled in this demo to avoid collecting sensitive health details.</span></div>
-      <div className="field full"><label className="checkbox-row"><input type="checkbox" name="demo-ack" required /><span>I understand this creates a demo booking in this browser only. It does not contact CRIBS Hospital.</span></label></div>
+      <div className="field full"><label className="checkbox-row"><input type="checkbox" name="demo-ack" required /><span>{publicMode ? "I understand this is a browser-only demo request and does not contact CRIBS Hospital." : "I confirm the patient has agreed to be contacted about this appointment."}</span></label></div>
     </div>
     {error && <p className="form-error" role="alert">{error}</p>}
-    <div className="form-actions"><button className="button" type="submit">{publicMode ? "Request a demo visit" : "Add to demo schedule"}<Icon name="arrow" size={15} /></button></div>
+    <div className="form-actions"><button className="button" type="submit" disabled={submitting}>{submitting ? "Saving…" : isLocalDemoMode ? publicMode ? "Request a demo visit" : "Add to demo schedule" : publicMode ? "Request an appointment" : "Save appointment"}<Icon name="arrow" size={15} /></button></div>
   </form>;
 }

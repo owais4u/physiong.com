@@ -392,3 +392,7 @@ td strong { color: var(--ink); font-size: 11px; }
   .patient-footer { flex-direction: column; padding: 17px 16px; }
   .patient-footer span { text-align: left; }
 }
+.auth-access-state { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f5f8f7; }
+.auth-access-card { width: min(100%, 560px); padding: 32px; border: 1px solid #dce7e4; border-radius: 18px; background: #fff; box-shadow: 0 16px 48px rgba(15, 44, 53, .08); }
+.auth-access-card h1, .auth-access-card h2 { margin: 10px 0; color: #163744; }
+.auth-access-card p { margin: 0; color: #607681; line-height: 1.7; }

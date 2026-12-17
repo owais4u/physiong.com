@@ -6,6 +6,8 @@ cd "$ROOT_DIR"
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm --filter @physiong/api lint
+pnpm --filter @physiong/api typecheck
 pnpm --filter @physiong/api build
 pnpm --filter @physiong/api test
 node scripts/test/check-links.mjs

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AccessState } from "@/components/portal-auth-boundary";
+import { isLocalDemoMode } from "@/lib/portal-mode";
 import { PortalPreviewFrame } from "@/components/portal-preview-frame";
 
 const departments = [
@@ -8,6 +10,7 @@ const departments = [
 ];
 
 export default function HospitalPortalPage() {
+  if (!isLocalDemoMode) return <AccessState title="Hospital operations aren’t connected yet" detail="The hospital preview uses sample figures. Live departments, OPD and inpatient workflows are not enabled for this release." />;
   return <PortalPreviewFrame title="Hospital" eyebrow="Hospital operations preview">
     <section className="portal-page-heading"><div><span className="eyebrow">Hospital operations</span><h1>CRIBS Hospital</h1><p>Rehabilitation services overview · Jasola, New Delhi</p></div><span className="preview-tag">SAMPLE DATA</span></section>
     <section className="portal-stats" aria-label="Hospital summary">

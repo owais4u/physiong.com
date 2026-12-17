@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { AccessState } from "@/components/portal-auth-boundary";
+import { isLocalDemoMode } from "@/lib/portal-mode";
 import { PortalPreviewFrame } from "@/components/portal-preview-frame";
 
 export default function AdminPortalPage() {
+  if (!isLocalDemoMode) return <AccessState title="Platform administration isn’t enabled" detail="This preview has no platform-wide administrator identity or live tenant and subscription controls. No sample platform records are shown in production." />;
   return <PortalPreviewFrame title="Platform admin" eyebrow="Platform administration preview">
     <section className="portal-page-heading"><div><span className="eyebrow">Platform administration</span><h1>PhysioNG control centre</h1><p>Tenant and subscription overview · Sample values only</p></div><span className="preview-tag">SAMPLE DATA</span></section>
     <section className="portal-stats" aria-label="Platform summary">

@@ -20,7 +20,7 @@ assets/
 
 ## Current brand assets
 
-- [PhysioNG logo](logos/physiong-logo.png) — supplied logo image, PNG, 1290 × 1291 px.
+- [PhysioNG logo](logos/physiong-logo.png) — supplied logo image, PNG, 1254 × 1254 px.
 
 ## Current stock photography
 

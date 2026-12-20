@@ -36,7 +36,7 @@ spec:
           imagePullPolicy: IfNotPresent
           command: ["sh", "-c"]
           args:
-            - exec redis-server --appendonly yes --appendfsync everysec --requirepass "$REDIS_PASSWORD"
+            - exec redis-server /etc/physiong/redis.conf --requirepass "$REDIS_PASSWORD"
           ports:
             - name: redis
               containerPort: 6379
@@ -65,6 +65,13 @@ spec:
           volumeMounts:
             - name: redis-data
               mountPath: /data
+            - name: redis-config
+              mountPath: /etc/physiong
+              readOnly: true
+      volumes:
+        - name: redis-config
+          configMap:
+            name: physiong-redis-config
   volumeClaimTemplates:
     - metadata:
         name: redis-data

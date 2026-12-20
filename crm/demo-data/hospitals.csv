@@ -1,0 +1,4 @@
+Hospital ID,Hospital name,Facility type,City,Region,Email,Phone,CRM owner,Status
+HSP-001,CityCare Teaching Hospital,Teaching hospital,New Delhi,Delhi NCR,contact.hsp001@example.com,+91-90000-40001,A. Kapoor,Active
+HSP-002,Northstar Community Hospital,Community hospital,Noida,Delhi NCR,contact.hsp002@example.com,+91-90000-40002,S. Iyer,Prospect
+HSP-003,Harbor Multispecialty Hospital,Multispecialty hospital,Faridabad,Delhi NCR,contact.hsp003@example.com,+91-90000-40003,M. Das,Qualified

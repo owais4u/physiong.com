@@ -39,6 +39,10 @@
     "portals:build": "bash scripts/portals/manage.sh build",
     "portals:down": "bash scripts/portals/manage.sh down",
     "portals:status": "bash scripts/portals/manage.sh status",
-    "portals:logs": "bash scripts/portals/manage.sh logs"
+    "portals:logs": "bash scripts/portals/manage.sh logs",
+    "redis:up": "bash scripts/redis/manage.sh up",
+    "redis:status": "bash scripts/redis/manage.sh status",
+    "redis:logs": "bash scripts/redis/manage.sh logs",
+    "redis:down": "bash scripts/redis/manage.sh down"
   }
 }

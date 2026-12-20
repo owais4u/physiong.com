@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { AccessState } from "@/components/portal-auth-boundary";
 import { isLocalDemoMode } from "@/lib/portal-mode";
 import { PortalPreviewFrame } from "@/components/portal-preview-frame";
@@ -17,6 +16,6 @@ export default function AdminPortalPage() {
       <div className="tenant-row"><div className="tenant-avatar">PN</div><div className="tenant-details"><h3>PhysioNG · CRIBS Hospital</h3><p>India · Jasola, New Delhi · Physiotherapy</p></div><span className="status-pill">Demo active</span><span className="tenant-plan">No paid plan</span></div>
     </section>
     <section className="admin-boundary"><strong>Production controls are not connected.</strong><span>Authentication, tenant provisioning, subscription billing, compliance management, audit history, and support tooling need secure backend services before this preview can administer real accounts.</span></section>
-    <section className="portal-callout"><div><h2>See the patient-facing experience</h2><p>Open the patient portal sample to review its demo recovery view.</p></div><Link href="/patient" className="button">Open patient portal →</Link></section>
+    <section className="portal-callout"><div><h2>See the patient-facing experience</h2><p>Open the patient portal sample to review its demo recovery view.</p></div><a href="/patient" className="button">Open patient portal →</a></section>
   </PortalPreviewFrame>;
 }

@@ -34,6 +34,11 @@
     "saas:status": "bash scripts/saas/status.sh",
     "deploy:local": "bash scripts/deploy/local.sh",
     "deploy:k8s": "bash scripts/deploy/k8s.sh",
-    "deploy:k8s:cms": "bash scripts/deploy/k8s-cms.sh"
+    "deploy:k8s:cms": "bash scripts/deploy/k8s-cms.sh",
+    "portals:up": "bash scripts/portals/manage.sh up",
+    "portals:build": "bash scripts/portals/manage.sh build",
+    "portals:down": "bash scripts/portals/manage.sh down",
+    "portals:status": "bash scripts/portals/manage.sh status",
+    "portals:logs": "bash scripts/portals/manage.sh logs"
   }
 }

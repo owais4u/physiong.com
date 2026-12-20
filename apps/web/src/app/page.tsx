@@ -1,7 +1,7 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Portal navigation crosses application containers. */
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/icon";
 
@@ -22,15 +22,15 @@ export default function Home() {
   const [language, setLanguage] = useState<"en" | "hi">("en");
   return <>
     <header className="site-header"><div className="container site-header-inner">
-      <Link className="brand" href="/"><Image className="brand-mark" src="/images/physiong-logo.jpeg" alt="PhysioNG logo" width={43} height={43} priority /><span><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy, next generation</span></span></Link>
+      <a className="brand" href="/"><Image className="brand-mark" src="/images/physiong-logo.jpeg" alt="PhysioNG logo" width={43} height={43} priority /><span><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy, next generation</span></span></a>
       <nav className="site-nav" aria-label="Main navigation"><a href="#care">Our care</a><a href="#doctor">Meet the doctor</a><a href="#visit">Find us</a></nav>
-      <div className="site-header-actions"><Link href="/clinic" className="button secondary small">Clinic workspace</Link><Link href="/book" className="button small">Book a visit <Icon name="arrow" size={14} /></Link></div>
+      <div className="site-header-actions"><a href="/clinic" className="button secondary small">Clinic workspace</a><a href="/book" className="button small">Book a visit <Icon name="arrow" size={14} /></a></div>
     </div></header>
 
     <main>
       <section className="hero"><div className="container hero-grid">
         <div className="hero-copy"><span className="eyebrow">Physiotherapy · Rehabilitation · Better movement</span><h1>Care that helps you <em>move forward.</em></h1><p>Thank you for contacting PhysioNG. We bring experienced physiotherapy and rehabilitation care together with a thoughtful, patient-centred approach.</p>
-          <div className="hero-actions"><Link className="button" href="/book">Request an appointment <Icon name="arrow" size={16} /></Link><a className="button secondary" href="#doctor">Meet Dr. Khushnoor</a></div>
+          <div className="hero-actions"><a className="button" href="/book">Request an appointment <Icon name="arrow" size={16} /></a><a className="button secondary" href="#doctor">Meet Dr. Khushnoor</a></div>
           <div className="hero-note"><span className="status-dot" /><span><strong>PhysioNG at CRIBS Hospital</strong> · Jasola, New Delhi</span></div>
         </div>
         <div className="hero-image-wrap"><Image className="hero-image" src="/images/physiotherapy-assessment.jpg" alt="A physiotherapist guiding a patient during a balance assessment" fill priority sizes="(max-width: 760px) 100vw, 48vw" /><div className="image-caption"><span className="caption-icon"><Icon name="heart" size={16} /></span><span><b>Patient-centred care</b>Focused on pain relief and better movement</span></div></div>
@@ -42,9 +42,9 @@ export default function Home() {
 
       <section className="section about-section" id="doctor"><div className="container about-grid"><div className="about-photo"><Image src="/images/clinic-treatment-room.jpg" alt="A welcoming physiotherapy treatment room" fill sizes="(max-width: 760px) 100vw, 45vw" /><div className="experience-badge"><b>20+</b><span>years dedicated to care</span></div></div><div className="doctor-copy"><span className="eyebrow">Meet your physiotherapist</span><h2>Dr. Khushnoor Alam PT</h2><p className="doctor-title">Senior Physiotherapist · Manual Therapist · Chiropractor</p><p>{language === "en" ? englishBio : hindiBio}</p><div className="specialty-chips">{["Musculoskeletal", "Manual therapy", "Sports injury", "Spine & joint", "Post-operative", "Neurological rehab", "Dry needling", "Cupping · IASTM"].map((item) => <span className="specialty-chip" key={item}>{item}</span>)}</div><div className="bio-language" aria-label="Biography language"><button type="button" className={`language-toggle ${language === "en" ? "active" : ""}`} onClick={() => setLanguage("en")}>English</button><button type="button" className={`language-toggle ${language === "hi" ? "active" : ""}`} onClick={() => setLanguage("hi")}>हिन्दी</button></div></div></div><div className="container"><blockquote className="quote-card">“Evidence-based, patient-centred care focused on pain relief and better movement.”</blockquote></div></section>
 
-      <section className="section location-section" id="visit"><div className="container"><div className="location-card"><div className="location-image"><Image src="/images/clinic-treatment-room.jpg" alt="Physiotherapy treatment room at a clinic" fill sizes="(max-width:760px) 100vw, 50vw" /></div><div className="location-info"><span className="eyebrow">Visit PhysioNG</span><h3>CRIBS Hospital</h3><p>Physiotherapy Department<br />Jasola, New Delhi</p><p>Dr. Khushnoor Alam PT serves as HOD – Physiotherapy at CRIBS Hospital and Associate Professor at CRIBS Institute of Paramedical Sciences.</p><div className="hero-actions"><Link href="/book" className="button">Request a visit <Icon name="arrow" size={15} /></Link><Link href="/clinic" className="text-link">Open clinic workspace →</Link></div></div></div></div></section>
+      <section className="section location-section" id="visit"><div className="container"><div className="location-card"><div className="location-image"><Image src="/images/clinic-treatment-room.jpg" alt="Physiotherapy treatment room at a clinic" fill sizes="(max-width:760px) 100vw, 50vw" /></div><div className="location-info"><span className="eyebrow">Visit PhysioNG</span><h3>CRIBS Hospital</h3><p>Physiotherapy Department<br />Jasola, New Delhi</p><p>Dr. Khushnoor Alam PT serves as HOD – Physiotherapy at CRIBS Hospital and Associate Professor at CRIBS Institute of Paramedical Sciences.</p><div className="hero-actions"><a href="/book" className="button">Request a visit <Icon name="arrow" size={15} /></a><a href="/clinic" className="text-link">Open clinic workspace →</a></div></div></div></div></section>
     </main>
 
-    <footer className="site-footer"><div className="container footer-row"><div className="brand"><Image className="brand-mark" src="/images/physiong-logo.jpeg" alt="" width={40} height={40} /><span><span className="brand-name" style={{ color: "white" }}>PhysioNG</span><span className="brand-caption">Physiotherapy, next generation</span></span></div><p>Care and content provided by the clinic. Demo only; not a live booking or medical record system. Photos are illustrative stock imagery.</p><Link className="footer-link" href="/clinic">Clinic workspace <Icon name="arrow" size={13} /></Link></div></footer>
+    <footer className="site-footer"><div className="container footer-row"><div className="brand"><Image className="brand-mark" src="/images/physiong-logo.jpeg" alt="" width={40} height={40} /><span><span className="brand-name" style={{ color: "white" }}>PhysioNG</span><span className="brand-caption">Physiotherapy, next generation</span></span></div><p>Care and content provided by the clinic. Demo only; not a live booking or medical record system. Photos are illustrative stock imagery.</p><a className="footer-link" href="/clinic">Clinic workspace <Icon name="arrow" size={13} /></a></div></footer>
   </>;
 }

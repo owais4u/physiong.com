@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Portal navigation crosses application containers. */
 import Image from "next/image";
-import Link from "next/link";
 
 const portals = [
   { href: "/clinic", label: "Clinic" },
@@ -15,12 +15,12 @@ export function PortalPreviewFrame({
 }: Readonly<{ title: string; eyebrow: string; children: React.ReactNode }>) {
   return <main className="preview-portal">
     <header className="preview-portal-header">
-      <Link href="/" className="brand">
+      <a href="/" className="brand">
         <Image className="preview-portal-logo" src="/images/physiong-logo.jpeg" alt="PhysioNG logo" width={192} height={192} priority />
         <span><span className="brand-name">PhysioNG</span><span className="brand-caption">{eyebrow}</span></span>
-      </Link>
+      </a>
       <nav className="preview-portal-nav" aria-label="Portal previews">
-        {portals.map((portal) => <Link key={portal.href} href={portal.href} aria-current={portal.label === title ? "page" : undefined}>{portal.label}</Link>)}
+        {portals.map((portal) => <a key={portal.href} href={portal.href} aria-current={portal.label === title ? "page" : undefined}>{portal.label}</a>)}
       </nav>
     </header>
     <div className="preview-portal-content">

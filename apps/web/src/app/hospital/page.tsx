@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { AccessState } from "@/components/portal-auth-boundary";
 import { isLocalDemoMode } from "@/lib/portal-mode";
 import { PortalPreviewFrame } from "@/components/portal-preview-frame";
@@ -22,6 +21,6 @@ export default function HospitalPortalPage() {
     <section className="portal-panel"><div className="portal-panel-heading"><div><h2>Departments and units</h2><p>Illustrative hospital configuration for the MVP walkthrough.</p></div><span>CRIBS · DEMO</span></div>
       <div className="hospital-departments">{departments.map((department) => <article key={department.name}><span className="department-count">{department.count}</span><div><h3>{department.name}</h3><p>{department.detail}</p></div><span className="status-pill">Preview</span></article>)}</div>
     </section>
-    <section className="portal-callout"><div><h2>Continue in the clinic workspace</h2><p>Review the appointment and patient demo flows connected to the PhysioNG clinic preview.</p></div><Link href="/clinic" className="button">Open clinic portal →</Link></section>
+    <section className="portal-callout"><div><h2>Continue in the clinic workspace</h2><p>Review the appointment and patient demo flows connected to the PhysioNG clinic preview.</p></div><a href="/clinic" className="button">Open clinic portal →</a></section>
   </PortalPreviewFrame>;
 }

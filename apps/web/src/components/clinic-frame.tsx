@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Portal navigation crosses application containers. */
 "use client";
 
 import Image from "next/image";
@@ -43,10 +44,10 @@ export function ClinicFrame({ children }: Readonly<{ children: React.ReactNode }
       <div className="portal-shell">
         <div className={`sidebar-backdrop ${menuOpen ? "visible" : ""}`} onClick={() => setMenuOpen(false)} />
         <aside className={`portal-sidebar ${menuOpen ? "open" : ""}`}>
-          <Link href="/" className="brand" onClick={() => setMenuOpen(false)}>
+          <a href="/" className="brand" onClick={() => setMenuOpen(false)}>
             <Image className="brand-mark" src="/images/physiong-logo.jpeg" alt="PhysioNG logo" width={43} height={43} />
             <span><span className="brand-name">PhysioNG</span><span className="brand-caption">Clinic workspace</span></span>
-          </Link>
+          </a>
           <div className="sidebar-clinic">
             <div className="clinic-avatar">PN</div>
             <div><strong>PhysioNG · CRIBS</strong><span>Jasola, New Delhi</span></div>
@@ -55,7 +56,7 @@ export function ClinicFrame({ children }: Readonly<{ children: React.ReactNode }
           <nav className="sidebar-nav" aria-label="Clinic navigation">
             {navItems.map((item) => {
               const active = item.href === "/clinic" ? pathname === item.href : pathname.startsWith(item.href);
-              return <Link key={item.href} className={`sidebar-link ${active ? "active" : ""}`} href={item.href} onClick={() => setMenuOpen(false)}><Icon name={item.icon} size={17} />{item.label}</Link>;
+              return <a key={item.href} className={`sidebar-link ${active ? "active" : ""}`} href={item.href} onClick={() => setMenuOpen(false)}><Icon name={item.icon} size={17} />{item.label}</a>;
             })}
           </nav>
           <p className="sidebar-section-label" style={{ marginTop: 25 }}>Shortcuts</p>

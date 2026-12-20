@@ -1,0 +1,4 @@
+Clinic ID,Clinic name,Clinic type,City,Region,Email,Phone,CRM owner,Status
+CLN-001,PhysioNG Demo Clinic,Physiotherapy clinic,New Delhi,Delhi NCR,hello.cln001@example.com,+91-90000-20001,A. Kapoor,Active
+CLN-002,Northstar Rehab Studio,Rehabilitation clinic,Noida,Delhi NCR,hello.cln002@example.com,+91-90000-20002,S. Iyer,Prospect
+CLN-003,Harbor Movement Clinic,Physiotherapy clinic,Faridabad,Delhi NCR,hello.cln003@example.com,+91-90000-20003,M. Das,Qualified

@@ -9,6 +9,7 @@ services:
       API_PORT: 4000
       DATABASE_URL: ${DATABASE_URL:?Run pnpm data:up to configure .env.data}
       PG_POOL_MAX: ${PG_POOL_MAX:-10}
+      REDIS_CACHE_MAX_INFLIGHT: ${REDIS_CACHE_MAX_INFLIGHT:-1000}
       REDIS_URL: redis://redis:6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Run pnpm data:up to configure .env.data}
       AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:-}

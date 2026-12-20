@@ -1,0 +1,6 @@
+Doctor ID,First name,Last name,Specialty,Email,Phone,Clinic ID,Hospital ID,Availability,Status
+DOC-001,Asha,Mehta,Musculoskeletal physiotherapy,asha.mehta@example.com,+91-90000-30001,CLN-001,HSP-001,Mon-Fri,Active
+DOC-002,Dev,Malhotra,Sports rehabilitation,dev.malhotra@example.com,+91-90000-30002,CLN-001,HSP-001,Mon-Sat,Active
+DOC-003,Nila,Menon,Neurological rehabilitation,nila.menon@example.com,+91-90000-30003,CLN-002,HSP-002,Tue-Sat,Prospect
+DOC-004,Rohan,Bose,Post-operative rehabilitation,rohan.bose@example.com,+91-90000-30004,CLN-002,HSP-002,Mon-Fri,Qualified
+DOC-005,Tara,Sethi,Manual therapy,tara.sethi@example.com,+91-90000-30005,CLN-003,HSP-003,Mon-Sat,Follow-up due

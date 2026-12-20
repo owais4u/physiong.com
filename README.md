@@ -49,7 +49,7 @@ Run `pnpm portals:up` to start the web, clinic, hospital, patient and admin cont
 
 ## CMS, database, and infrastructure
 
-WordPress has its own MariaDB service and deployment configuration. PostgreSQL is the transactional application database; Redis is used for a short-lived cache and is ready for future jobs. Use `pnpm cms:backup`, `pnpm data:backup`, `pnpm data:k8s`, `pnpm deploy:k8s`, and `pnpm deploy:k8s:cms` for operations. See the [CMS guide](cms/wordpress/README.md) and [PostgreSQL/Redis guide](docs/operations/data-services.md).
+WordPress has its own MariaDB service and deployment configuration. PostgreSQL is the transactional application database; Redis is used for a short-lived cache and is ready for future jobs. Use `pnpm cms:backup`, `pnpm data:backup`, `pnpm data:k8s`, `pnpm deploy:k8s`, and `pnpm deploy:k8s:cms` for operations. See the [CMS guide](cms/wordpress/README.md), [PostgreSQL/Redis guide](docs/operations/data-services.md), and [Redis setup](infrastructure/redis/README.md).
 
 Run `pnpm test:all` for code and configuration checks, or `pnpm deploy:local` to test and start the complete stack, then run live health and route checks. Production Vercel and Kubernetes release steps are in the [deployment guide](docs/operations/production-deployment.md). The [documentation index](docs/README.md) links architecture and operations material.
 

@@ -1,0 +1,6 @@
+Patient ID,First name,Last name,Email,Phone,City,Lead source,Lifecycle status,Clinic ID,Doctor ID,Hospital ID,Next follow-up,Notes
+PAT-1001,Aarav,Sharma,aarav.sharma@example.com,+91-90000-10001,New Delhi,Website,New lead,CLN-001,DOC-001,HSP-001,2027-01-08,Demo contact. No clinical details.
+PAT-1002,Isha,Verma,isha.verma@example.com,+91-90000-10002,Gurugram,Referral,Contacted,CLN-001,DOC-002,HSP-001,2027-01-10,Demo contact.
+PAT-1003,Kabir,Rao,kabir.rao@example.com,+91-90000-10003,Noida,Walk-in,Qualified,CLN-002,DOC-003,HSP-002,2027-01-12,Demo contact.
+PAT-1004,Mira,Nair,mira.nair@example.com,+91-90000-10004,New Delhi,Campaign,Appointment booked,CLN-002,DOC-004,HSP-002,2027-01-14,Demo contact.
+PAT-1005,Rehan,Khan,rehan.khan@example.com,+91-90000-10005,Faridabad,Partner referral,Follow-up due,CLN-003,DOC-005,HSP-003,2027-01-16,Demo contact.

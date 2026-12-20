@@ -43,6 +43,10 @@ The Next.js portals are still demo previews and their forms still use browser lo
 
 Production identity/login, tenant provisioning, portal-to-API integration, audit history, full clinical workflows, subscriptions, billing, hospital IPD, and several other domains remain to be completed. Review the [module catalog](docs/engineering/module-catalog.md) and [production readiness checklist](docs/operations/production-readiness.md) before using real records.
 
+## Containerized portals
+
+Run `pnpm portals:up` to start the web, clinic, hospital, patient and admin containers behind one local gateway. See the [portal container guide](docs/operations/portal-containers.md) for routes, configuration and lifecycle commands.
+
 ## CMS, database, and infrastructure
 
 WordPress has its own MariaDB service and deployment configuration. PostgreSQL is the transactional application database; Redis is used for a short-lived cache and is ready for future jobs. Use `pnpm cms:backup`, `pnpm data:backup`, `pnpm data:k8s`, `pnpm deploy:k8s`, and `pnpm deploy:k8s:cms` for operations. See the [CMS guide](cms/wordpress/README.md) and [PostgreSQL/Redis guide](docs/operations/data-services.md).

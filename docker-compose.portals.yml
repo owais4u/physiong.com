@@ -1,0 +1,74 @@
+x-build-args: &build-args
+  NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+  NEXT_PUBLIC_DEMO_MODE: ${NEXT_PUBLIC_DEMO_MODE:-true}
+  NEXT_PUBLIC_PORTAL_DATA_MODE: ${NEXT_PUBLIC_PORTAL_DATA_MODE:-demo}
+
+x-runtime: &runtime
+  NODE_ENV: production
+  PORT: 3000
+  HOSTNAME: 0.0.0.0
+  NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+  APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+  API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:4000}
+
+x-app: &app
+  env_file:
+    - path: .env
+      required: false
+  init: true
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 20s
+
+services:
+  web:
+    <<: *app
+    image: physiong-app:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args: *build-args
+    environment: *runtime
+
+  admin-portal:
+    <<: *app
+    image: physiong-app:local
+    environment: *runtime
+
+  clinic-portal:
+    <<: *app
+    image: physiong-app:local
+    environment: *runtime
+
+  hospital-portal:
+    <<: *app
+    image: physiong-app:local
+    environment: *runtime
+
+  patient-portal:
+    <<: *app
+    image: physiong-app:local
+    environment: *runtime
+
+  gateway:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    ports:
+      - "${PHYSIONG_PORT:-3000}:80"
+    volumes:
+      - ./infrastructure/docker/portals/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      web:
+        condition: service_healthy
+      admin-portal:
+        condition: service_healthy
+      clinic-portal:
+        condition: service_healthy
+      hospital-portal:
+        condition: service_healthy
+      patient-portal:
+        condition: service_healthy

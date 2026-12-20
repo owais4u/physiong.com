@@ -3,6 +3,7 @@
 
 # Node.js and Next.js
 node_modules/
+next-env.d.ts
 .next/
 dist/
 out/

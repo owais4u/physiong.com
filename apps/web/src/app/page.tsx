@@ -22,7 +22,7 @@ export default function Home() {
   const [language, setLanguage] = useState<"en" | "hi">("en");
   return <>
     <header className="site-header"><div className="container site-header-inner">
-      <a className="brand" href="/"><Image className="brand-mark" src="/images/physiong-logo.jpeg" alt="PhysioNG logo" width={43} height={43} priority /><span><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy, next generation</span></span></a>
+      <a className="brand" href="/"><Image className="brand-mark" src="/images/physiong-logo.png" alt="PhysioNG logo" width={43} height={43} priority /><span><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy, next generation</span></span></a>
       <nav className="site-nav" aria-label="Main navigation"><a href="#care">Our care</a><a href="#doctor">Meet the doctor</a><a href="#visit">Find us</a></nav>
       <div className="site-header-actions"><a href="/clinic" className="button secondary small">Clinic workspace</a><a href="/book" className="button small">Book a visit <Icon name="arrow" size={14} /></a></div>
     </div></header>
@@ -45,6 +45,6 @@ export default function Home() {
       <section className="section location-section" id="visit"><div className="container"><div className="location-card"><div className="location-image"><Image src="/images/clinic-treatment-room.jpg" alt="Physiotherapy treatment room at a clinic" fill sizes="(max-width:760px) 100vw, 50vw" /></div><div className="location-info"><span className="eyebrow">Visit PhysioNG</span><h3>CRIBS Hospital</h3><p>Physiotherapy Department<br />Jasola, New Delhi</p><p>Dr. Khushnoor Alam PT serves as HOD – Physiotherapy at CRIBS Hospital and Associate Professor at CRIBS Institute of Paramedical Sciences.</p><div className="hero-actions"><a href="/book" className="button">Request a visit <Icon name="arrow" size={15} /></a><a href="/clinic" className="text-link">Open clinic workspace →</a></div></div></div></div></section>
     </main>
 
-    <footer className="site-footer"><div className="container footer-row"><div className="brand"><Image className="brand-mark" src="/images/physiong-logo.jpeg" alt="" width={40} height={40} /><span><span className="brand-name" style={{ color: "white" }}>PhysioNG</span><span className="brand-caption">Physiotherapy, next generation</span></span></div><p>Care and content provided by the clinic. Demo only; not a live booking or medical record system. Photos are illustrative stock imagery.</p><a className="footer-link" href="/clinic">Clinic workspace <Icon name="arrow" size={13} /></a></div></footer>
+    <footer className="site-footer"><div className="container footer-row"><div className="brand"><Image className="brand-mark" src="/images/physiong-logo.png" alt="" width={40} height={40} /><span><span className="brand-name" style={{ color: "white" }}>PhysioNG</span><span className="brand-caption">Physiotherapy, next generation</span></span></div><p>Care and content provided by the clinic. Demo only; not a live booking or medical record system. Photos are illustrative stock imagery.</p><a className="footer-link" href="/clinic">Clinic workspace <Icon name="arrow" size={13} /></a></div></footer>
   </>;
 }

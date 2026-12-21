@@ -75,7 +75,7 @@ try {
   assert.equal(home.headers.get("x-frame-options"), "DENY");
   console.log("✓ security response headers are present");
 
-  for (const asset of ["/images/physiong-logo.png", "/images/physiotherapy-assessment.jpg", "/images/clinic-treatment-room.jpg"]) {
+  for (const asset of ["/images/physiong-logo.svg", "/images/physiotherapy-assessment.jpg", "/images/clinic-treatment-room.jpg"]) {
     const response = await fetch(`${baseUrl}${asset}`);
     assert.equal(response.status, 200, `${asset} should be served`);
     assert.match(response.headers.get("content-type") ?? "", /^image\//, `${asset} should have an image content type`);

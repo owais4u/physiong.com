@@ -22,7 +22,7 @@ export default function Home() {
   const [language, setLanguage] = useState<"en" | "hi">("en");
   return <>
     <header className="site-header"><div className="container site-header-inner">
-      <a className="brand" href="/"><Image className="brand-mark" src="/images/physiong-logo.png" alt="PhysioNG logo" width={43} height={43} priority /><span><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy, next generation</span></span></a>
+      <a className="brand" href="/" aria-label="PhysioNG — Physiotherapy — NextGeneration"><Image className="brand-mark" src="/images/physiong-logo.svg" alt="PhysioNG logo" width={43} height={43} priority /><span className="brand-copy"><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy</span><span className="brand-caption">NextGeneration</span></span></a>
       <nav className="site-nav" aria-label="Main navigation"><a href="#care">Our care</a><a href="#doctor">Meet the doctor</a><a href="#visit">Find us</a></nav>
       <div className="site-header-actions"><a href="/clinic" className="button secondary small">Clinic workspace</a><a href="/book" className="button small">Book a visit <Icon name="arrow" size={14} /></a></div>
     </div></header>

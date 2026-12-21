@@ -45,8 +45,8 @@ export function ClinicFrame({ children }: Readonly<{ children: React.ReactNode }
         <div className={`sidebar-backdrop ${menuOpen ? "visible" : ""}`} onClick={() => setMenuOpen(false)} />
         <aside className={`portal-sidebar ${menuOpen ? "open" : ""}`}>
           <a href="/" className="brand" onClick={() => setMenuOpen(false)}>
-            <Image className="brand-mark" src="/images/physiong-logo.png" alt="PhysioNG logo" width={43} height={43} />
-            <span><span className="brand-name">PhysioNG</span><span className="brand-caption">Clinic workspace</span></span>
+            <Image className="brand-mark" src="/images/physiong-logo.svg" alt="PhysioNG logo" width={43} height={43} />
+            <span className="brand-copy"><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy</span><span className="brand-caption">NextGeneration</span></span>
           </a>
           <div className="sidebar-clinic">
             <div className="clinic-avatar">PN</div>

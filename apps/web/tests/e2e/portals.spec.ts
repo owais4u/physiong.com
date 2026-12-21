@@ -9,6 +9,20 @@ function tomorrowDateInputValue() {
   return `${year}-${month}-${day}`;
 }
 
+test("public header uses the supplied square SVG logo", async ({ page }) => {
+  await page.goto("/");
+  const logo = page.locator(".site-header .brand-mark");
+  await expect(logo).toHaveAttribute("src", /physiong-logo\.svg/);
+  await expect(logo).toHaveCSS("width", "192px");
+  await expect(logo).toHaveCSS("height", "192px");
+  await expect(page.locator(".site-header .brand-copy")).toHaveText("PhysioNGPhysiotherapyNextGeneration");
+  await expect.poll(() => page.locator(".site-header .brand-copy").evaluate((copy) => {
+    const lineWidths = Array.from(copy.children, (line) => line.getBoundingClientRect().width);
+    return Math.abs(copy.getBoundingClientRect().width - Math.max(...lineWidths)) < 1;
+  })).toBe(true);
+  await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+});
+
 test("home footer credits Raushni-ESWT and loads its logo", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("Operated By", { exact: true })).toBeVisible();
@@ -26,7 +40,10 @@ test("home footer credits Raushni-ESWT and loads its logo", async ({ page }) => 
 test("public and role portal previews are reachable and cross-linked", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /care that helps you/i })).toBeVisible();
-  await expect(page.locator(".site-header .brand-mark")).toHaveCSS("width", "192px");
+  const homeLogo = page.locator(".site-header .brand-mark");
+  await expect(homeLogo).toHaveCSS("width", "192px");
+  await expect(homeLogo).toHaveAttribute("src", /physiong-logo\.svg/);
+  await expect.poll(() => homeLogo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
 
   await page.goto("/clinic");
   await expect(page.getByRole("heading", { name: /good morning, dr\. khushnoor/i })).toBeVisible();

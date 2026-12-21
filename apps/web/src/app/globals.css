@@ -38,9 +38,10 @@ img { max-width: 100%; }
 .site-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .site-header .brand-mark, .patient-header .brand-mark { width: 2in; height: 2in; flex: 0 0 2in; }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
+.brand-copy { display: block; width: max-content; flex: 0 0 auto; }
 .brand-mark { display: block; width: 43px; height: 43px; object-fit: contain; border-radius: 50%; }
 .brand-name { font-family: "Manrope", sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -.04em; color: var(--navy); }
-.brand-caption { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.brand-caption { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; line-height: 1.2; text-transform: none; white-space: nowrap; }
 .site-nav { display: flex; align-items: center; gap: 28px; font-size: 13px; font-weight: 600; color: #536875; }
 .site-nav a:hover { color: var(--teal); }
 .site-header-actions { display: flex; align-items: center; gap: 10px; }

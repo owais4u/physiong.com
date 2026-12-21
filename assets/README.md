@@ -21,6 +21,7 @@ assets/
 ## Current brand assets
 
 - [PhysioNG logo](logos/physiong-logo.png) — supplied logo image, PNG, 1254 × 1254 px.
+- [Raushni-ESWT trust logo](logos/raushni-eswt-trust.png) — supplied footer logo, PNG, 1024 × 1024 px.
 
 ## Current stock photography
 

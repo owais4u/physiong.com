@@ -24,8 +24,7 @@ export default function Home() {
   return <>
     <header className="site-header"><div className="container site-header-inner">
       <a className="brand" href="/" aria-label="PhysioNG — Physiotherapy — NextGeneration"><Image className="brand-mark" src="/images/physiong-logo.svg" alt="PhysioNG logo" width={43} height={43} priority /><span className="brand-copy"><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy</span><span className="brand-caption">NextGeneration</span></span></a>
-      <nav className="site-nav" aria-label="Main navigation"><a href="#care">Our care</a><a href="#doctor">Meet the doctor</a><a href="/certification">Certification</a><a href="/gallery">Gallery</a><a href="#visit">Find us</a></nav>
-      <div className="site-header-actions"><a href="/clinic" className="button secondary small">Clinic workspace</a><a href="/book" className="button small">Book a visit <Icon name="arrow" size={14} /></a></div>
+      <nav className="site-nav" aria-label="Main navigation"><a href="#care">Our care</a><a href="#doctor">Meet the doctor</a><a href="/certification">Certification</a><a href="/gallery">Gallery</a><a href="#visit">Find us</a><a href="/clinic" className="button secondary small">Clinic workspace</a><a href="/book" className="button small">Book a visit <Icon name="arrow" size={14} /></a></nav>
     </div></header>
 
     <nav className="social-bar" aria-label="PhysioNG social profiles"><div className="container social-bar-inner"><span className="social-label">Connect with Dr. Khushnoor Alam</span><div className="social-links">

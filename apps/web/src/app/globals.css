@@ -52,7 +52,8 @@ img { max-width: 100%; }
 .site-header-actions { display: flex; align-items: center; gap: 10px; }
 .social-bar { border-bottom: 1px solid #e5eeea; background: linear-gradient(90deg,#f4faf7,#fff 50%,#f2f8f7); }
 .social-bar-inner { min-height: 66px; display: flex; align-items: center; justify-content: center; gap: 24px; }
-.social-label { color: #536b73; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.social-label { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font-family: "Manrope",sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -.025em; }
+.social-label::before { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(8,126,130,.1); content: ""; }
 .social-links { display: flex; align-items: center; gap: 11px; }
 .social-link { display: inline-grid; width: 46px; height: 46px; place-items: center; border: 1px solid color-mix(in srgb,currentColor 24%,white); border-radius: 50%; background: white; box-shadow: 0 4px 12px rgba(19,54,61,.05); transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
 .social-mark { display: block; width: 27px; height: 27px; fill: currentColor; }
@@ -378,7 +379,7 @@ td strong { color: var(--ink); font-size: 11px; }
   .site-header-inner { flex-wrap: wrap; justify-content: center; padding-top: 8px; padding-bottom: 8px; }
   .site-header-inner > .brand { margin-right: auto; }
   .social-bar-inner { min-height: 62px; flex-direction: column; gap: 8px; padding-top: 11px; padding-bottom: 11px; }
-  .social-label { font-size: 10px; }
+  .social-label { font-size: 13px; }
   .social-links { gap: 6px; }
   .social-link { width: 34px; height: 34px; }
   .social-mark { width: 22px; height: 22px; }

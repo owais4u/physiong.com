@@ -9,6 +9,17 @@ function tomorrowDateInputValue() {
   return `${year}-${month}-${day}`;
 }
 
+test("home footer credits Raushni-ESWT and loads its logo", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("Operated By", { exact: true })).toBeVisible();
+  const operatorLink = page.getByRole("link", { name: "Raushni-ESWT" });
+  await expect(operatorLink).toHaveAttribute("href", "https://www.raushnin.com");
+  await expect(operatorLink).toHaveAttribute("target", "_blank");
+  const logo = page.getByRole("img", { name: "Raushni Educational and Social Welfare Trust logo" });
+  await expect(logo).toBeVisible();
+  await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+});
+
 test("public and role portal previews are reachable and cross-linked", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /care that helps you/i })).toBeVisible();

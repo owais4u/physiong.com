@@ -23,9 +23,19 @@ export default function Home() {
   return <>
     <header className="site-header"><div className="container site-header-inner">
       <a className="brand" href="/" aria-label="PhysioNG — Physiotherapy — NextGeneration"><Image className="brand-mark" src="/images/physiong-logo.svg" alt="PhysioNG logo" width={43} height={43} priority /><span className="brand-copy"><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy</span><span className="brand-caption">NextGeneration</span></span></a>
-      <nav className="site-nav" aria-label="Main navigation"><a href="#care">Our care</a><a href="#doctor">Meet the doctor</a><a href="#visit">Find us</a></nav>
+      <nav className="site-nav" aria-label="Main navigation"><a href="#care">Our care</a><a href="#doctor">Meet the doctor</a><a href="/certification">Certification</a><a href="/lobby">Loby</a><a href="#visit">Find us</a></nav>
       <div className="site-header-actions"><a href="/clinic" className="button secondary small">Clinic workspace</a><a href="/book" className="button small">Book a visit <Icon name="arrow" size={14} /></a></div>
     </div></header>
+
+    <nav className="social-bar" aria-label="PhysioNG social profiles"><div className="container social-bar-inner"><span className="social-label">Connect with Dr. Khushnoor Alam</span><div className="social-links">
+      <a className="social-link youtube" href="https://www.youtube.com/@drkhushnooralam-physio-chiro" target="_blank" rel="noreferrer" aria-label="YouTube"><span className="social-glyph" aria-hidden="true">▶</span></a>
+      <a className="social-link whatsapp" href="https://wa.me/message/SSODN5V6G7YGG1" target="_blank" rel="noreferrer" aria-label="WhatsApp"><span className="social-glyph" aria-hidden="true">WA</span></a>
+      <a className="social-link linkedin" href="https://www.linkedin.com/in/dr-khushnoor-alam-pt-7a3915143?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noreferrer" aria-label="LinkedIn"><span className="social-glyph" aria-hidden="true">in</span></a>
+      <a className="social-link github" href="https://github.com/owais4u/physiong.com" target="_blank" rel="noreferrer" aria-label="GitHub"><span className="social-glyph" aria-hidden="true">GH</span></a>
+      <span className="social-link facebook unavailable" role="img" aria-label="Facebook profile link not provided" title="Facebook profile link not provided"><span className="social-glyph" aria-hidden="true">f</span></span>
+      <span className="social-link instagram unavailable" role="img" aria-label="Instagram profile link not provided" title="Instagram profile link not provided"><span className="social-glyph" aria-hidden="true">◎</span></span>
+      <span className="social-link tiktok unavailable" role="img" aria-label="TikTok profile link not provided" title="TikTok profile link not provided"><span className="social-glyph" aria-hidden="true">♪</span></span>
+    </div></div></nav>
 
     <main>
       <section className="hero"><div className="container hero-grid">

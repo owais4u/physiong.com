@@ -27,6 +27,8 @@ assets/
 ## Current stock photography
 
 - [Physiotherapy assessment](images/physiotherapy-assessment.jpg) — image by [Neuro Equilibrium](https://unsplash.com/photos/doctor-assisting-patient-on-a-scale-U0BBvZjCeOQ), free under the [Unsplash License](https://unsplash.com/license).
-- [Clinic treatment room](images/clinic-treatment-room.jpg) — image by [Nightingale Home nurse](https://unsplash.com/photos/black-and-white-massage-bed-4e017fuMeXE), free under the [Unsplash License](https://unsplash.com/license).
+- [Clinic treatment room](images/clinic-treatment-room.jpg) — user-supplied JPEG, 1280 × 920 px; displayed with proportional cover cropping where its layout requires it.
+- [Dr. Khushnoor Alam profile image](images/dr-khushnoor-alam-profile.jpeg) — user-supplied JPEG, 1208 × 1280 px; displayed whole with its original aspect ratio.
+- [Dr. Khushnoor Alam portrait](images/dr-khushnoor-alam-portrait.jpeg) — user-supplied JPEG, 1200 × 1600 px; used in the clinic dashboard avatar with a circular crop.
 
 The MVP web app serves optimized copies from `apps/web/public/images/` for local image delivery.

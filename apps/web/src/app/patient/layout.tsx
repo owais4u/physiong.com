@@ -8,6 +8,5 @@ export default function PatientLayout({ children }: Readonly<{ children: React.R
   return <PortalAuthBoundary returnTo="/patient"><div className="patient-preview-shell">
     <header className="patient-header"><div className="patient-header-inner"><a className="brand" href="/" aria-label="PhysioNG — Physiotherapy — NextGeneration"><Image className="brand-mark" src="/images/physiong-logo.svg" alt="PhysioNG logo" width={42} height={42} /><span className="brand-copy"><span className="brand-name">PhysioNG</span><span className="brand-caption">Physiotherapy</span><span className="brand-caption">NextGeneration</span></span></a><div className="patient-header-links"><span className="preview-label">DEMO PREVIEW</span><a href="/">PhysioNG home</a><a href="/clinic">Clinic workspace</a></div></div></header>
     <main className="patient-content">{children}</main>
-    <footer className="patient-footer">PhysioNG · CRIBS Hospital, Jasola, New Delhi <span>Sample portal only · Not for real patient data</span></footer>
   </div></PortalAuthBoundary>;
 }

@@ -48,7 +48,7 @@ export default function ClinicDashboard() {
         </section>
         <section className="panel profile-panel">
           <div className="profile-cover"><Image src="/images/clinic-treatment-room.jpg" alt="Physiotherapy treatment room" fill sizes="(max-width: 1050px) 200px, 300px" /></div>
-          <div className="profile-avatar">KA</div>
+          <Image className="profile-avatar" src="/images/dr-khushnoor-alam-portrait.jpeg" alt="Dr. Khushnoor Alam PT" width={1200} height={1600} />
           <div className="profile-content"><h3>Dr. Khushnoor Alam PT</h3><p className="profile-title">Senior Physiotherapist · Manual Therapist</p><p>Evidence-based, patient-centred care focused on pain relief and better movement.</p>
             <div className="profile-meta"><span><Icon name="pin" size={14} />CRIBS Hospital, Jasola, New Delhi</span><span><Icon name="clock" size={14} />20+ years of experience</span></div>
           </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DemoDataProvider } from "@/components/demo-data-provider";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
-        <DemoDataProvider>{children}</DemoDataProvider>
+        <DemoDataProvider>
+          {children}
+          <SiteFooter />
+        </DemoDataProvider>
       </body>
     </html>
   );

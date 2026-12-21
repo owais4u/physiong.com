@@ -27,7 +27,7 @@ const paths: Record<string, string> = {
 export function Icon({ name, size = 18, className, ...props }: SVGProps<SVGSVGElement> & { name: keyof typeof paths; size?: number }) {
   const iconSize = Math.round(size * 1.12);
   return (
-    <svg className={className ? `app-icon ${className}` : "app-icon"} width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg className={className ? `app-icon ${className}` : "app-icon"} width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d={paths[name]} />
     </svg>
   );

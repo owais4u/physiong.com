@@ -22,7 +22,7 @@ assets/
 
 - [PhysioNG logo](logos/physiong-logo.png) — supplied raster logo, PNG, 1254 × 1254 px.
 - [PhysioNG vector logo](logos/physiong-logo.svg) — supplied transparent SVG used for the web and portal headers.
-- [Raushni-ESWT trust logo](logos/raushni-eswt-trust.png) — supplied footer logo, PNG, 1024 × 1024 px.
+- [Raushni-ESWT trust logo](logos/raushni-eswt-trust.png) — supplied transparent footer logo, tightly cropped to 801 × 814 px while retaining the original artwork resolution.
 
 ## Current stock photography
 

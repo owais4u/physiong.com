@@ -103,7 +103,7 @@ img { max-width: 100%; }
 .site-footer { padding: 35px 0; background: var(--navy); color: #dce7eb; }
 .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .footer-operator { display: flex; align-items: center; gap: 13px; flex: 0 0 auto; color: inherit; text-decoration: none; }
-.footer-operator-logo { display: block; width: 2in; height: 2in; flex: 0 0 2in; border-radius: 50%; object-fit: contain; background: #fff; }
+.footer-operator-logo { display: block; width: 2.25in; height: 2.25in; flex: 0 0 2.25in; border-radius: 50%; object-fit: contain; background: transparent; }
 .footer-operator-copy { display: block; }
 .footer-operator-label { display: block; margin-bottom: 4px; color: #b4c4ca; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .site-footer p { margin: 0; color: #b4c4ca; font-size: 11px; }

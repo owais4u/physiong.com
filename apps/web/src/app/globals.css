@@ -100,7 +100,8 @@ img { max-width: 100%; }
 .bio-language { display: flex; gap: 7px; margin: 14px 0 0; }
 .language-toggle { border: 1px solid #cdded7; border-radius: 999px; background: transparent; color: #536b73; padding: 7px 12px; font-size: 11px; font-weight: 700; }
 .language-toggle.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-.quote-card { max-width: 780px; margin: 42px auto 0; padding: 28px 34px; background: white; border: 1px solid var(--line); border-radius: 20px; color: var(--teal-dark); text-align: center; font-family: "Manrope",sans-serif; font-size: 19px; line-height: 1.55; }
+.quote-card { position: relative; isolation: isolate; overflow: hidden; max-width: 900px; margin: 42px auto 0; padding: 38px 44px 38px 52px; border: 1px solid #cfe3dc; border-left: 5px solid var(--teal); border-radius: 20px; background: linear-gradient(115deg,#fff 20%,#f1faf6 100%); box-shadow: 0 16px 38px rgba(17,60,67,.09); color: var(--navy); text-align: left; font-family: "Manrope",sans-serif; font-size: clamp(23px,3vw,32px); font-weight: 750; letter-spacing: -.035em; line-height: 1.4; }
+.quote-card::before { position: absolute; z-index: -1; top: -40px; left: 12px; color: var(--teal); content: "“"; font-family: Georgia,serif; font-size: 150px; font-weight: 700; line-height: 1; opacity: .11; }
 .location-section { padding-top: 75px; }
 .location-card { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: white; box-shadow: var(--shadow); }
 .location-image { position: relative; min-height: 300px; }
@@ -404,6 +405,8 @@ td strong { color: var(--ink); font-size: 11px; }
   .preview-label { display: none; }
   .patient-footer { flex-direction: column; padding: 17px 16px; }
   .patient-footer span { text-align: left; }
+  .quote-card { margin-top: 30px; padding: 28px 22px 28px 28px; border-radius: 16px; font-size: 22px; }
+  .quote-card::before { top: -24px; left: 5px; font-size: 115px; }
 }
 .auth-access-state { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f5f8f7; }
 .auth-access-card { width: min(100%, 560px); padding: 32px; border: 1px solid #dce7e4; border-radius: 18px; background: #fff; box-shadow: 0 16px 48px rgba(15, 44, 53, .08); }

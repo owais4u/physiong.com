@@ -24,10 +24,34 @@ const paths: Record<string, string> = {
   mail: "M4 5h16v14H4zM4 7l8 6 8-6",
 };
 
-export function Icon({ name, size = 18, className, ...props }: SVGProps<SVGSVGElement> & { name: keyof typeof paths; size?: number }) {
+const iconColors: Record<keyof typeof paths, string> = {
+  dashboard: "#1789a6",
+  users: "#168b78",
+  calendar: "#4777d8",
+  clipboard: "#8062c7",
+  plus: "#168b78",
+  search: "#61798b",
+  clock: "#d18a28",
+  stethoscope: "#168b9a",
+  pin: "#e06f50",
+  phone: "#248b68",
+  arrow: "#168b78",
+  check: "#238b57",
+  menu: "#4777d8",
+  close: "#d35e5e",
+  bell: "#d18a28",
+  heart: "#d95d75",
+  activity: "#da7541",
+  shield: "#3979bd",
+  refresh: "#528b75",
+  chevron: "#61798b",
+  mail: "#4777d8",
+};
+
+export function Icon({ name, size = 18, className, style, ...props }: SVGProps<SVGSVGElement> & { name: keyof typeof paths; size?: number }) {
   const iconSize = Math.round(size * 1.12);
   return (
-    <svg className={className ? `app-icon ${className}` : "app-icon"} width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg className={className ? `app-icon ${className}` : "app-icon"} width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ color: iconColors[name], ...style }} {...props}>
       <path d={paths[name]} />
     </svg>
   );

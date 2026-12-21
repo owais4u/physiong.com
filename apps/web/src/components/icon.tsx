@@ -24,9 +24,10 @@ const paths: Record<string, string> = {
   mail: "M4 5h16v14H4zM4 7l8 6 8-6",
 };
 
-export function Icon({ name, size = 18, ...props }: SVGProps<SVGSVGElement> & { name: keyof typeof paths; size?: number }) {
+export function Icon({ name, size = 18, className, ...props }: SVGProps<SVGSVGElement> & { name: keyof typeof paths; size?: number }) {
+  const iconSize = Math.round(size * 1.12);
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg className={className ? `app-icon ${className}` : "app-icon"} width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d={paths[name]} />
     </svg>
   );

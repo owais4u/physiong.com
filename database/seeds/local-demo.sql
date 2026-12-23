@@ -14,8 +14,8 @@ ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO app.users (id, identity_subject, email, display_name)
 VALUES (
-  'physiong:00000000-0000-4000-8000-000000000004',
   '00000000-0000-4000-8000-000000000004',
+  'physiong:00000000-0000-4000-8000-000000000004',
   'admin@physiong.local',
   'PhysioNG Local Administrator'
 )

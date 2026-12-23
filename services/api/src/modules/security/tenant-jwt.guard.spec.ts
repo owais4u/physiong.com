@@ -36,12 +36,12 @@ describe('TenantJwtGuard', () => {
   });
 
   it('validates a local development token and resolves the principal from active tenant membership', async () => {
-    const token = createDevelopmentToken('auth0|subject', tenantId, 'platform_admin', secret);
+    const token = createDevelopmentToken('physiong:subject', tenantId, 'platform_admin', secret);
     const context = makeContext(`Bearer ${token}`);
 
     await expect(guard.canActivate(context)).resolves.toBe(true);
     expect(context.request.principal).toMatchObject({ sub: row.user_id, tenantId, role: row.role });
-    expect(query).toHaveBeenCalledWith(expect.stringContaining('m.status = \'active\''), ['auth0|subject', tenantId]);
+    expect(query).toHaveBeenCalledWith(expect.stringContaining('m.status = \'active\''), ['physiong:subject', tenantId]);
   });
 
   it('rejects unsigned requests', async () => {
@@ -49,19 +49,19 @@ describe('TenantJwtGuard', () => {
   });
 
   it('rejects a token with an invalid signature', async () => {
-    const token = createDevelopmentToken('auth0|subject', tenantId, 'tenant_admin', secret);
+    const token = createDevelopmentToken('physiong:subject', tenantId, 'tenant_admin', secret);
     await expect(guard.canActivate(makeContext(`Bearer ${token.slice(0, -2)}xx`))).rejects.toBeInstanceOf(UnauthorizedException);
     expect(query).not.toHaveBeenCalledWith(expect.stringContaining('SELECT u.id AS user_id'), expect.anything());
   });
 
   it('rejects a tenant without an active membership', async () => {
     query.mockImplementation(async (sql: string) => sql.includes('SELECT u.id AS user_id') ? { rows: [], rowCount: 0 } : { rows: [], rowCount: 0 });
-    const token = createDevelopmentToken('auth0|subject', tenantId, 'tenant_admin', secret);
+    const token = createDevelopmentToken('physiong:subject', tenantId, 'tenant_admin', secret);
     await expect(guard.canActivate(makeContext(`Bearer ${token}`))).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
   it('requires a valid tenant UUID before querying membership', async () => {
-    const token = createDevelopmentToken('auth0|subject', tenantId, 'tenant_admin', secret);
+    const token = createDevelopmentToken('physiong:subject', tenantId, 'tenant_admin', secret);
     await expect(guard.canActivate(makeContext(`Bearer ${token}`, 'invalid'))).rejects.toBeInstanceOf(UnauthorizedException);
     expect(query).not.toHaveBeenCalledWith(expect.stringContaining('SELECT u.id AS user_id'), expect.anything());
   });

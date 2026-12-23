@@ -1,18 +1,16 @@
 import { CanActivate, ExecutionContext, Inject, Injectable, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import type { JWTPayload, RemoteJWKSet } from 'jose';
+import type { JWTPayload } from 'jose';
 import { Pool, QueryResultRow } from 'pg';
 import { PG_POOL } from '../database/database.module';
 import { withTenant } from '../database/tenant-query';
 
 export type TenantPrincipal = { sub: string; tenantId: string; role: string; exp: number; iss: string; aud: string };
 export type RequestWithPrincipal = { headers: { authorization?: string; 'x-tenant-id'?: string }; principal?: TenantPrincipal };
-type IdentityClaims = JWTPayload & { tenantId?: unknown; 'https://physiong.com/tenant_id'?: unknown };
+type IdentityClaims = JWTPayload & { tenantId?: unknown };
 type MembershipRow = QueryResultRow & { user_id: string; tenant_id: string; role: string };
 
 const TENANT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const jwksByIssuer = new Map<string, RemoteJWKSet>();
-
 function decodePart(value: string): Buffer {
   return Buffer.from(value.replace(/-/g, '+').replace(/_/g, '/'), 'base64');
 }
@@ -31,18 +29,15 @@ function verifyDevelopmentToken(token: string, secret: string): IdentityClaims {
   return claims;
 }
 
-async function verifyAuth0Token(token: string): Promise<IdentityClaims> {
-  const { createRemoteJWKSet, jwtVerify } = await import('jose');
-  const issuerBase = process.env.AUTH0_ISSUER_BASE_URL?.replace(/\/+$/, '');
-  const audience = process.env.AUTH0_AUDIENCE;
-  if (!issuerBase || !audience) throw new Error('Auth0 JWT validation is not configured');
-  const issuer = `${issuerBase}/`;
-  let jwks = jwksByIssuer.get(issuer);
-  if (!jwks) {
-    jwks = createRemoteJWKSet(new URL('.well-known/jwks.json', issuer));
-    jwksByIssuer.set(issuer, jwks);
-  }
-  const { payload } = await jwtVerify(token, jwks, { issuer, audience, algorithms: ['RS256'] });
+async function verifySessionToken(token: string): Promise<IdentityClaims> {
+  const { jwtVerify } = await import('jose');
+  const secret = process.env.AUTH_JWT_SECRET;
+  if (!secret || secret.length < 32) throw new Error('Session signing is not configured');
+  const { payload } = await jwtVerify(token, new TextEncoder().encode(secret), {
+    issuer: process.env.AUTH_JWT_ISSUER ?? 'physiong-api',
+    audience: process.env.AUTH_JWT_AUDIENCE ?? 'physiong-api',
+    algorithms: ['HS256'],
+  });
   if (!payload.sub) throw new Error('Token has no subject');
   return payload as IdentityClaims;
 }
@@ -57,20 +52,13 @@ export class TenantJwtGuard implements CanActivate {
     if (!token) throw new UnauthorizedException('A valid bearer token is required.');
 
     let claims: IdentityClaims;
-    const localTokensAllowed = process.env.NODE_ENV !== 'production' && process.env.ALLOW_DEV_TOKENS === 'true';
     try {
-      if (localTokensAllowed && token.split('.')[0] && JSON.parse(decodePart(token.split('.')[0]).toString('utf8')).alg === 'HS256') {
-        const secret = process.env.AUTH_JWT_SECRET;
-        if (!secret || secret.length < 32) throw new Error('Local token secret is missing');
-        claims = verifyDevelopmentToken(token, secret);
-      } else {
-        claims = await verifyAuth0Token(token);
-      }
+      claims = await verifySessionToken(token);
     } catch {
       throw new UnauthorizedException('The bearer token is invalid, expired, or not issued for this API.');
     }
 
-    const requestedTenant = request.headers['x-tenant-id'] ?? claims['https://physiong.com/tenant_id'] ?? claims.tenantId;
+    const requestedTenant = request.headers['x-tenant-id'] ?? claims.tenantId;
     if (typeof requestedTenant !== 'string' || !TENANT_ID_PATTERN.test(requestedTenant)) {
       throw new UnauthorizedException('A valid tenant context is required.');
     }

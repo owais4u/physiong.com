@@ -12,8 +12,11 @@ async function bootstrap() {
   }
   if (isProduction) {
     if (devTokensAllowed) throw new Error('ALLOW_DEV_TOKENS must be disabled in production.');
-    if (!process.env.AUTH0_ISSUER_BASE_URL || !process.env.AUTH0_AUDIENCE) {
-      throw new Error('AUTH0_ISSUER_BASE_URL and AUTH0_AUDIENCE are required in production.');
+    if (!jwtSecret || jwtSecret.length < 32) throw new Error('A 32-character AUTH_JWT_SECRET is required in production.');
+    if (!process.env.AUTH_DEFAULT_TENANT_ID) throw new Error('AUTH_DEFAULT_TENANT_ID is required in production.');
+    if ((!process.env.RESEND_API_KEY || !process.env.AUTH_EMAIL_FROM) &&
+        (!process.env.TWILIO_ACCOUNT_SID || !process.env.TWILIO_AUTH_TOKEN || !process.env.TWILIO_VERIFY_SERVICE_SID)) {
+      throw new Error('Configure at least one OTP delivery method (email or SMS) in production.');
     }
   } else if (devTokensAllowed && (!jwtSecret || jwtSecret.length < 32)) {
     throw new Error('A 32-character AUTH_JWT_SECRET is required when local development tokens are enabled.');

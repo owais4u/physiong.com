@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth0, auth0Configured } from "@/lib/auth0";
+import { cookies } from "next/headers";
 
-const TENANT_CLAIM = "https://physiong.com/tenant_id";
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const SESSION_COOKIE = "physiong_session";
 const SAFE_GETS = new Set(["patients", "appointments", "encounters", "organizations", "practitioners"]);
 const SAFE_POSTS = new Set(["patients", "appointments", "appointments/bookings", "encounters"]);
 const APPOINTMENT_STATUS_PATH = /^appointments\/[0-9a-f-]{36}\/status$/i;
@@ -11,8 +10,6 @@ const MAX_BODY_BYTES = 16 * 1024;
 type RouteContext = { params: Promise<{ segments: string[] }> };
 
 async function handle(request: NextRequest, context: RouteContext) {
-  if (!auth0Configured || !auth0) return NextResponse.json({ error: "Authentication is not configured." }, { status: 503, headers: { "Cache-Control": "no-store" } });
-
   const path = (await context.params).segments.join("/");
   const method = request.method.toUpperCase();
   const allowed = method === "GET"
@@ -30,24 +27,14 @@ async function handle(request: NextRequest, context: RouteContext) {
     if (length > MAX_BODY_BYTES) return NextResponse.json({ error: "Request body is too large." }, { status: 413, headers: { "Cache-Control": "no-store" } });
   }
 
-  const session = await auth0.getSession();
-  if (!session) return NextResponse.json({ error: "Authentication is required." }, { status: 401, headers: { "Cache-Control": "no-store" } });
-  const tenantId = session.user[TENANT_CLAIM];
-  if (typeof tenantId !== "string" || !UUID_PATTERN.test(tenantId)) return NextResponse.json({ error: "An active tenant assignment is required." }, { status: 403, headers: { "Cache-Control": "no-store" } });
-
-  let token: string;
-  try {
-    token = (await auth0.getAccessToken({ audience: process.env.AUTH0_AUDIENCE })).token;
-  } catch {
-    return NextResponse.json({ error: "A valid API access token is required." }, { status: 401, headers: { "Cache-Control": "no-store" } });
-  }
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!token) return NextResponse.json({ error: "Authentication is required." }, { status: 401, headers: { "Cache-Control": "no-store" } });
 
   const apiBase = process.env.API_INTERNAL_URL ?? process.env.API_BASE_URL;
   if (!apiBase) return NextResponse.json({ error: "The PhysioNG API is not configured." }, { status: 503, headers: { "Cache-Control": "no-store" } });
   const apiRoot = apiBase.replace(/\/+$/, "").replace(/\/api\/v1$/i, "");
   const headers = new Headers({
     Authorization: `Bearer ${token}`,
-    "X-Tenant-ID": tenantId,
     Accept: "application/json",
   });
   let body: string | undefined;

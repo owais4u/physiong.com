@@ -42,6 +42,41 @@ spec:
                 secretKeyRef:
                   name: physiong-data
                   key: REDIS_PASSWORD
+            - name: AUTH_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: physiong-api
+                  key: AUTH_JWT_SECRET
+            - name: RESEND_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: physiong-api
+                  key: RESEND_API_KEY
+                  optional: true
+            - name: AUTH_EMAIL_FROM
+              valueFrom:
+                secretKeyRef:
+                  name: physiong-api
+                  key: AUTH_EMAIL_FROM
+                  optional: true
+            - name: TWILIO_ACCOUNT_SID
+              valueFrom:
+                secretKeyRef:
+                  name: physiong-api
+                  key: TWILIO_ACCOUNT_SID
+                  optional: true
+            - name: TWILIO_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: physiong-api
+                  key: TWILIO_AUTH_TOKEN
+                  optional: true
+            - name: TWILIO_VERIFY_SERVICE_SID
+              valueFrom:
+                secretKeyRef:
+                  name: physiong-api
+                  key: TWILIO_VERIFY_SERVICE_SID
+                  optional: true
           readinessProbe:
             httpGet:
               path: /api/v1/health

@@ -1,28 +1,34 @@
-import Link from "next/link";
-import { redirect } from "next/navigation";
-import { auth0, auth0Configured } from "@/lib/auth0";
-import { isLocalDemoMode } from "@/lib/portal-mode";
+import Link from 'next/link';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { isLocalDemoMode } from '@/lib/portal-mode';
 
-const TENANT_CLAIM = "https://physiong.com/tenant_id";
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const SESSION_COOKIE = 'physiong_session';
+
+async function getSession() {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const apiBase = process.env.API_INTERNAL_URL ?? process.env.API_BASE_URL;
+  if (!token || !apiBase) return null;
+  try {
+    const root = apiBase.replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
+    const response = await fetch(`${root}/api/v1/auth/session`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+      cache: 'no-store',
+      redirect: 'error',
+      signal: AbortSignal.timeout(5_000),
+    });
+    return response.ok ? await response.json() as { tenantId: string; role: string } : null;
+  } catch {
+    return null;
+  }
+}
 
 export async function PortalAuthBoundary({
   children,
   returnTo,
 }: Readonly<{ children: React.ReactNode; returnTo: string }>) {
-  if (isLocalDemoMode) return children;
-
-  if (!auth0Configured || !auth0) {
-    return <AccessState title="Portal sign-in is not configured" detail="Configure the Auth0 application, API audience, and secure session secret before enabling this portal." />;
-  }
-
-  const session = await auth0.getSession();
-  if (!session) redirect(`/auth/login?returnTo=${encodeURIComponent(returnTo)}`);
-  const tenantId = session.user[TENANT_CLAIM];
-  if (typeof tenantId !== "string" || !UUID_PATTERN.test(tenantId)) {
-    return <AccessState title="Tenant access is pending" detail="Your Auth0 account is signed in, but an administrator must assign an active PhysioNG tenant membership before you can use this portal." />;
-  }
-
+  if (isLocalDemoMode && process.env.VERCEL_ENV !== 'production') return children;
+  if (!(await getSession())) redirect(`/login?returnTo=${encodeURIComponent(returnTo)}`);
   return children;
 }
 

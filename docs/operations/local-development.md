@@ -20,7 +20,7 @@ The first run creates ignored `.env.data` and `.env.cms` files with local secret
 | --- | --- |
 | Web and portal demos | `http://localhost:3000` |
 | API health | `http://localhost:4000/api/v1/health` |
-| API dev token | `http://localhost:4000/api/v1/dev/token` (local only) |
+| Portal sign-in | `http://localhost:3000/login` (email/SMS delivery provider required) |
 | WordPress installer/admin | `WORDPRESS_SITE_URL` from ignored `.env.cms`, followed by `/wp-admin` |
 | PostgreSQL | `127.0.0.1:5432` |
 | Redis | `127.0.0.1:6379` |

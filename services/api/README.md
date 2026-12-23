@@ -4,7 +4,7 @@ NestJS modular monolith API for the first clinic workflow. The service connects 
 
 ## Local development
 
-From the repository root, run `pnpm data:up`, then `pnpm api:dev`. The dev-only token endpoint is `GET http://localhost:4000/api/v1/dev/token` when `ALLOW_DEV_TOKENS=true`; use the returned short-lived bearer token for clinic endpoints. This endpoint returns HTTP 503 in production and should never be enabled on a public host.
+From the repository root, run `pnpm data:up`, then `pnpm api:dev`. Sign-in endpoints are `POST /api/v1/auth/otp/start` and `POST /api/v1/auth/otp/verify`; configure Resend or Twilio Verify credentials before using them. OTP account lookup is limited to the active users and memberships of `AUTH_DEFAULT_TENANT_ID`. For setup and deployment requirements, see [OTP authentication](../../docs/security/otp-authentication.md).
 
 ## API conventions
 

@@ -33,7 +33,7 @@ pnpm saas:up
 pnpm saas:status
 ```
 
-The setup starts the Next.js portals, NestJS API, PostgreSQL, Redis, and WordPress/MariaDB CMS. Open the web portals at `http://localhost:3000` (`/clinic`, `/hospital`, `/patient`, `/admin`, and `/book`), API health at `http://localhost:4000/api/v1/health`, and use `.env.cms` for the CMS URL. The clinic demo API token is available only on the local loopback API at `/api/v1/dev/token`.
+The setup starts the Next.js portals, NestJS API, PostgreSQL, Redis, and WordPress/MariaDB CMS. Open the web portals at `http://localhost:3000` (`/clinic`, `/hospital`, `/patient`, `/admin`, and `/book`), API health at `http://localhost:4000/api/v1/health`, and use `.env.cms` for the CMS URL. Portal sign-in uses email or mobile OTP at `/login`; API delivery requires a configured Resend and/or Twilio Verify account.
 
 Stop services with `pnpm saas:down`; named data volumes are preserved. More commands and details are in the [local development guide](docs/operations/local-development.md).
 

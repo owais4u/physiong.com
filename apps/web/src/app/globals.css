@@ -463,3 +463,17 @@ td strong { color: var(--ink); font-size: 11px; }
 .auth-access-card { width: min(100%, 560px); padding: 32px; border: 1px solid #dce7e4; border-radius: 18px; background: #fff; box-shadow: 0 16px 48px rgba(15, 44, 53, .08); }
 .auth-access-card h1, .auth-access-card h2 { margin: 10px 0; color: #163744; }
 .auth-access-card p { margin: 0; color: #607681; line-height: 1.7; }
+.otp-login-layout { width: min(100%, 560px); }
+.otp-card h1 { margin: 10px 0; color: #163744; font-size: clamp(27px,4vw,36px); }
+.otp-channel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 24px 0 20px; padding: 5px; border: 1px solid #e1ebe7; border-radius: 13px; background: #f7faf8; }
+.otp-channel button { min-height: 42px; border: 0; border-radius: 9px; background: transparent; color: #536875; font-size: 13px; font-weight: 700; }
+.otp-channel button.selected { background: white; color: var(--teal-dark); box-shadow: 0 2px 8px rgba(17,60,67,.09); }
+.otp-form { display: grid; gap: 10px; }
+.otp-form label { color: #334f5b; font-size: 12px; font-weight: 700; }
+.otp-form input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #d7e3df; border-radius: 10px; outline: 0; background: #fff; color: var(--ink); font-size: 15px; }
+.otp-form input:focus { border-color: #64aaa1; box-shadow: 0 0 0 3px rgba(8,126,130,.1); }
+.otp-submit { width: 100%; min-height: 48px; margin-top: 6px; font-size: 14px; }
+.otp-submit:disabled,.otp-resend:disabled { opacity: .55; cursor: wait; }
+.otp-resend { justify-self: center; margin-top: 8px; border: 0; background: transparent; color: var(--teal-dark); font-size: 12px; font-weight: 700; }
+.otp-message { margin-top: 14px !important; padding: 11px 13px; border-radius: 9px; background: #eff8f5; color: #235d5e !important; font-size: 12px; }
+.otp-back { margin: 14px 0 0 !important; text-align: center; font-size: 12px; }

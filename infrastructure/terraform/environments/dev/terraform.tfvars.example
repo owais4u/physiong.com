@@ -1,0 +1,4 @@
+aws_region                 = "ap-south-1"
+kubernetes_version         = "1.36"
+cluster_admin_role_arn     = "arn:aws:iam::123456789012:role/AWSReservedSSO_PhysioNGPlatformAdmin_example"
+cluster_public_access_cidrs = ["198.51.100.10/32"] # Replace with your current VPN/office egress CIDR.

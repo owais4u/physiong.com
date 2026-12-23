@@ -4,7 +4,7 @@ This checklist describes the work required before real clinical operations. The 
 
 ## Required application work
 
-- Production identity provider integration, tenant membership, invitations, MFA, session revocation, and tested RBAC/resource permissions.
+- Production OTP delivery, tenant membership, invitations, privileged-user MFA, session revocation, and tested RBAC/resource permissions.
 - Connect web portals to the API and remove demo localStorage flows before handling real records.
 - Complete the required workflows, audit events, consent capture, amendments/signatures, data export and retention, and access history.
 - Validate appointment availability/conflicts, time zones, financial calculations, country settings, and notification delivery.
@@ -13,6 +13,7 @@ This checklist describes the work required before real clinical operations. The 
 
 ## Required infrastructure work
 
+- Review the [AWS Terraform foundation](../../infrastructure/terraform/README.md) and its plan before provisioning; no resources have been applied by the repository.
 - Use managed PostgreSQL/Redis or a tested highly available deployment; the included one-replica database manifests are not HA.
 - Configure TLS for service-to-service database/cache links where required, PostgreSQL connection limits, tested PITR, encrypted off-site backups, and a restore drill.
 - Store runtime secrets in a managed secret provider; enable etcd encryption at rest and restrictive Kubernetes RBAC.
@@ -22,7 +23,7 @@ This checklist describes the work required before real clinical operations. The 
 
 ## Hosting and DNS
 
-The existing web app can remain on Vercel. The API can be hosted separately on Kubernetes at `api.physiong.com`, requiring an A/AAAA or CNAME record to the chosen ingress. Configure TLS, ingress controller, cert-manager issuer, cluster networking, DNS, and the expected JWT issuer/audience with the identity provider. Point the WordPress CMS at a separate protected CMS host and managed MariaDB/media storage; do not expose its installer on the public website.
+The existing web app can remain on Vercel. The API can be hosted separately on Kubernetes at `api.physiong.com`, requiring a DNS record to the chosen ingress. Configure TLS, ingress controller, cluster networking, and DNS. Point the WordPress CMS at a separate protected CMS host and managed MariaDB/media storage; do not expose its installer on the public website.
 
 Never publish PostgreSQL, Redis, the Kubernetes dashboard, or internal admin endpoints directly to the internet. Verify every DNS and hosting change in the provider console before production cutover.
 

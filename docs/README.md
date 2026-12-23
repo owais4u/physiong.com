@@ -12,6 +12,7 @@
 
 ## Operations
 
+- [AWS Terraform foundation](../infrastructure/terraform/README.md)
 - [Local development and deployment](operations/local-development.md)
 - [PostgreSQL and Redis](operations/data-services.md)
 - [Production deployment](operations/production-deployment.md)

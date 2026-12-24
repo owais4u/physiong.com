@@ -6,7 +6,8 @@ RUN corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY services/api/package.json ./services/api/package.json
-RUN pnpm install --filter @physiong/api... --frozen-lockfile
+RUN --mount=type=cache,id=physiong-pnpm-store,target=/pnpm/store,sharing=locked \
+    pnpm install --filter @physiong/api... --frozen-lockfile
 COPY services/api ./services/api
 RUN pnpm --filter @physiong/api build
 RUN pnpm --filter @physiong/api deploy --prod --legacy /prod

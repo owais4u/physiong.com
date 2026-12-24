@@ -8,5 +8,13 @@ node_modules
 **/coverage
 **/dist
 **/build
+**/.terraform
+**/.terraform/**
+**/test-results
+**/playwright-report
+**/.vercel
+.vercel
+.local-backups
+*.log
 **/.env*
 !**/.env.example

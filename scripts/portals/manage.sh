@@ -5,7 +5,7 @@ compose=(docker compose -f docker-compose.portals.yml)
 case "${1:-}" in
   up)
     "${compose[@]}" config --quiet
-    "${compose[@]}" build web
+    "${compose[@]}" build
     "${compose[@]}" up --no-build -d
     printf 'PhysioNG: http://localhost:%s\n' "${PHYSIONG_PORT:-3000}"
     "${compose[@]}" ps

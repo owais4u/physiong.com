@@ -1,6 +1,6 @@
 # Portal containers
 
-The Compose stack runs five Next.js containers and a gateway. Each portal shares the complete source and public assets in `apps/web` through the `src` and `public` links in its directory. This keeps the application behavior consistent across deployments. The gateway selects the container for each portal route.
+The Compose stack builds five independent Next.js runtime images and a gateway. Each portal shares the complete source and public assets in `apps/web` through the `src` and `public` links in its directory. Dedicated Dockerfiles use the matching workspace package and image. The gateway routes portal paths and each portal's Next.js static assets to the correct container.
 
 | Application | URL |
 | --- | --- |
@@ -43,17 +43,17 @@ Copy `.env.example` to `.env` if local overrides are needed. Compose reads the f
 | `NEXT_PUBLIC_PORTAL_DATA_MODE` | `demo` | Portal data mode at build time |
 | `API_INTERNAL_URL` | `http://api:4000` | API address reachable from the containers |
 
-When changing the host port, also update the public and application URLs and rebuild. Public Next.js variables are embedded during the build. The default portal stack does not start the API, database, Redis or WordPress. For API-backed operation, start the existing SaaS data services and connect the API to the same Docker network, or supply an API URL reachable from the containers. See [local development](local-development.md) and the existing SaaS setup scripts for the full stack.
+When changing the host port, also update the public and application URLs and rebuild. Public Next.js variables are embedded during the build. The portal-only stack does not start the API, database, Redis or WordPress. For the complete local stack use `pnpm saas:up`; it starts the database, Redis, CMS, API, all portals and gateway. See [local development](local-development.md) and the SaaS setup scripts.
 
 ## Files and routing
 
-- `docker-compose.portals.yml` defines the five applications, gateway and health checks.
-- The root `Dockerfile` builds the image shared by the local containers. `infrastructure/docker/portals/Dockerfile` remains available for building an individual portal image with the `PORTAL` build argument.
-- `infrastructure/docker/portals/nginx.conf` maps portal paths to the matching container. Shared static assets, public assets and API routes go to the web container.
+- `docker-compose.portals.yml` defines the five applications, gateway, health checks and restricted container settings.
+- `Dockerfile` builds the public web application. Each portal has a Dockerfile next to its package manifest; the API has `services/api/Dockerfile`; the CMS has `cms/wordpress/Dockerfile`.
+- `infrastructure/docker/portals/nginx.conf` maps portal paths and portal-specific Next.js asset prefixes to their containers. Shared public assets and web/API routes go to the web container.
 - `apps/portal-next-config.mjs` supplies the shared standalone build settings. Each portal has its own package, TypeScript configuration and Next.js configuration.
 - `scripts/portals/manage.sh` provides the lifecycle commands.
 
-Each container exposes `/api/health` internally. Only the gateway publishes a host port. Portal containers contain the shared application routes, so direct access to a container can also show other routes. Use the gateway for the combined experience.
+Each container exposes `/api/health` internally. Only the gateway publishes a host port. Portal containers contain the shared application routes, so direct access to a container can also show other routes. Use the gateway for the combined experience. Workspace packages under `packages/` are libraries compiled into apps and are not standalone services. The empty Python intelligence, workers and integrations directories do not yet contain runnable services or Dockerfiles.
 
 ## Development and deployment
 

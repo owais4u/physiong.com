@@ -10,9 +10,8 @@ const portals = [
 
 export function PortalPreviewFrame({
   title,
-  eyebrow,
   children,
-}: Readonly<{ title: string; eyebrow: string; children: React.ReactNode }>) {
+}: Readonly<{ title: string; children: React.ReactNode }>) {
   return <main className="preview-portal">
     <header className="preview-portal-header">
       <a href="/" className="brand">

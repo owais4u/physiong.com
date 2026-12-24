@@ -30,6 +30,12 @@ function verifyDevelopmentToken(token: string, secret: string): IdentityClaims {
 }
 
 async function verifySessionToken(token: string): Promise<IdentityClaims> {
+  if (process.env.ALLOW_DEV_TOKENS === 'true' && process.env.NODE_ENV !== 'production') {
+    const developmentSecret = process.env.AUTH_JWT_SECRET;
+    if (!developmentSecret || developmentSecret.length < 32) throw new Error('Local token signing is not configured');
+    return verifyDevelopmentToken(token, developmentSecret);
+  }
+
   const { jwtVerify } = await import('jose');
   const secret = process.env.AUTH_JWT_SECRET;
   if (!secret || secret.length < 32) throw new Error('Session signing is not configured');

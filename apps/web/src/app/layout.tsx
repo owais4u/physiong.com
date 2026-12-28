@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DemoDataProvider } from "@/components/demo-data-provider";
+import { HomeNavigation } from "@/components/home-navigation";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <DemoDataProvider>
+          <HomeNavigation />
           {children}
           <SiteFooter />
         </DemoDataProvider>
